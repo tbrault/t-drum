@@ -194,7 +194,9 @@ export function PartitionViewer({
                       : "text-ink-muted hover:bg-hover hover:text-ink",
                   )}
                 >
-                  {p.source === "annexes" ? "Annexes" : `p. ${p.page}`}
+                  {p.source === "annexes"
+                    ? `Annexe p. ${p.page}`
+                    : `p. ${p.page}`}
                 </button>
               );
             })}

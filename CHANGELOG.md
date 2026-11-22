@@ -5,6 +5,34 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.12.0 — 2026-11-22
+
+### Modifié
+
+- Nouveaux titres pour les 304 leçons et les 17 niveaux, écrits d'après les
+  partitions et les consignes. Chaque titre commence par le genre de
+  l'exercice (Rythmes, Binaire N, Solo N, Breaks, Coordination,
+  Indépendance, Caisse claire, Thème, Marche), suivi du style de musique
+  quand il est prouvé, puis de ce qu'on y travaille : « Binaire 21
+  shuffle-rock : cycles et breaks », « Solo 12 valse jazz : rythmes et
+  breaks en 3/4 », « Rythmes afro-cubains : bembé et clave en 6/8 ».
+- Le style n'est écrit que s'il est imprimé sur la page, dit par le
+  professeur dans les consignes, ou évident à l'écriture (chabada = jazz).
+  Sinon le titre décrit le rythme, sans style.
+- Les morceaux gardent leur numéro imprimé (« Binaire 24 », « Solo 14 »),
+  que plusieurs anciens titres ne donnaient pas.
+- Un titre personnalisé dans l'app garde la priorité sur ces nouveaux
+  titres.
+
+### Corrigé
+
+- Partitions des annexes : les 25 leçons qui renvoient au livret d'annexes
+  affichaient toutes la même page (la « Marche Brésil »). Chacune ouvre
+  maintenant sa page : le Boléro de Ravel (8-8), le bembé (18-10, 19-13,
+  19-14), la rumba et le cascara (niveau 20), « Back Bone » et le frevo
+  (niveau 22), « Le Train » (niveau 23)… Une leçon sur plusieurs pages
+  d'annexes les affiche toutes, avec leur numéro.
+
 ## 1.11.0 — 2026-11-22
 
 ### Modifié

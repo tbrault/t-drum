@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "7-4",
-    titre: "Doubles croches à la charleston et breaks",
+    titre: "Binaire 9 : charleston en doubles et breaks",
     niveau: 7,
     numero: 4,
     volume: 3,
@@ -27,7 +27,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-5",
-    titre: "Accents déplacés en frisé et en roulé",
+    titre: "Caisse claire : accents en frisé et en roulé",
     niveau: 7,
     numero: 5,
     volume: 2,
@@ -45,7 +45,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-6",
-    titre: "Technique de grosse caisse et nouveaux rythmes",
+    titre: "Rythmes : doubles croches à la grosse caisse",
     niveau: 7,
     numero: 6,
     volume: 3,
@@ -62,7 +62,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-8",
-    titre: "Accents, notes fantômes et « ra » en frisé",
+    titre: "Caisse claire : accents, notes fantômes et « ra »",
     niveau: 7,
     numero: 8,
     volume: 2,
@@ -81,7 +81,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-9",
-    titre: "Changement de sonorités et binaire 10",
+    titre: "Binaire 10 rock : breaks sur les toms",
     niveau: 7,
     numero: 9,
     volume: 3,
@@ -100,7 +100,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-11",
-    titre: "Solo 3, indépendance et breaks ternaires",
+    titre: "Solo 3 jazz : caisse claire et breaks ternaires",
     niveau: 7,
     numero: 11,
     volume: 4,
@@ -119,7 +119,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-12",
-    titre: "Indépendance à la grosse caisse sur chabada",
+    titre: "Indépendance jazz : grosse caisse sur chabada",
     niveau: 7,
     numero: 12,
     volume: 4,
@@ -137,7 +137,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-13",
-    titre: "Grosse caisse et indépendance binaire en rock",
+    titre: "Rythmes rock : 4 doubles à la grosse caisse",
     niveau: 7,
     numero: 13,
     volume: 3,
@@ -156,7 +156,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-14",
-    titre: "Coordination des 3 sons — p. 26 et 27",
+    titre: "Rythmes rock/RnB/soul : caisse et pied alternés",
     niveau: 7,
     numero: 14,
     volume: 3,
@@ -173,7 +173,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-15",
-    titre: "Coordination des 3 sons — p. 28 et 29",
+    titre: "Rythmes : caisse et grosse caisse syncopées",
     niveau: 7,
     numero: 15,
     volume: 3,
@@ -192,7 +192,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-16",
-    titre: "Solo 4, indépendance des 4 membres",
+    titre: "Indépendance jazz : caisse et grosse caisse",
     niveau: 7,
     numero: 16,
     volume: 4,
@@ -210,7 +210,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-17",
-    titre: "Solo 4, indépendance des 4 membres (suite)",
+    titre: "Solo 4 jazz : caisse et grosse caisse",
     niveau: 7,
     numero: 17,
     volume: 4,
@@ -228,7 +228,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-18",
-    titre: "Solo 4, indépendance des 4 membres (fin)",
+    titre: "Solo 5 jazz : caisse, grosse caisse, breaks",
     niveau: 7,
     numero: 18,
     volume: 4,
@@ -246,7 +246,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-19",
-    titre: "Silences et breaks plus complexes",
+    titre: "Breaks : silences et passages de toms",
     niveau: 7,
     numero: 19,
     volume: 3,
@@ -265,7 +265,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-20",
-    titre: "Binaire p. 31, mise en application",
+    titre: "Binaire 11 funk : grosse caisse syncopée, breaks",
     niveau: 7,
     numero: 20,
     volume: 3,
@@ -283,7 +283,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-21",
-    titre: "Binaire p. 31, mise en application (suite)",
+    titre: "Binaire 12 funk : caisse claire syncopée, breaks",
     niveau: 7,
     numero: 21,
     volume: 3,
@@ -301,7 +301,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-22",
-    titre: "Breaks aux sons variés sur chabada",
+    titre: "Breaks jazz : sons variés sur chaque temps",
     niveau: 7,
     numero: 22,
     volume: 4,
@@ -320,7 +320,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "7-23",
-    titre: "Solo 6, indépendance des 4 membres",
+    titre: "Solo 6 jazz : 4 membres et breaks variés",
     niveau: 7,
     numero: 23,
     volume: 4,
@@ -341,6 +341,6 @@ const lessons: Lesson[] = [
 
 export const niveau07: Niveau = {
   numero: 7,
-  titre: "Accents, grosse caisse, indépendance et breaks",
+  titre: "Binaires rock et funk, solos jazz, accents frisés",
   lessons,
 };

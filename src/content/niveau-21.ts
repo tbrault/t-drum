@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "21-1",
-    titre: "Thème syncopé en 3 temps avec ostinato",
+    titre: "Thème : 3/4 syncopé, coups simples et ostinato",
     niveau: 21,
     numero: 1,
     volume: 2,
@@ -27,7 +27,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-2",
-    titre: "Thème syncopé en 3 temps, en ternaire",
+    titre: "Thème : 3/4 syncopé en ternaire, mains et pieds",
     niveau: 21,
     numero: 2,
     volume: 2,
@@ -46,7 +46,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-3",
-    titre: "Indépendance en 7/8, battements différents",
+    titre: "Indépendance : rythmes en 7/8, 5 versions (1/2)",
     niveau: 21,
     numero: 3,
     volume: 3,
@@ -65,7 +65,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-4",
-    titre: "Indépendance ternaire à la pédale de charleston",
+    titre: "Indépendance jazz : charleston au pied, chabada",
     niveau: 21,
     numero: 4,
     volume: 4,
@@ -83,7 +83,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-5",
-    titre: "Thème syncopé en 4 temps, remplissage frisé",
+    titre: "Thème : 4/4 syncopé, remplissage croches frisé",
     niveau: 21,
     numero: 5,
     volume: 2,
@@ -102,7 +102,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-6",
-    titre: "Indépendance en 7/8, battements différents (suite)",
+    titre: "Indépendance : rythmes en 7/8, 5 versions (2/2)",
     niveau: 21,
     numero: 6,
     volume: 3,
@@ -121,7 +121,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-7",
-    titre: "Thème syncopé en 4 temps, en ternaire",
+    titre: "Thème : 4/4 ternaire, triolets frisé puis roulé",
     niveau: 21,
     numero: 7,
     volume: 2,
@@ -140,7 +140,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-8",
-    titre: "Thème afro-ternaire en finesse, notes fantômes",
+    titre: "Thème afro-ternaire : cymbale et notes fantômes",
     niveau: 21,
     numero: 8,
     volume: 2,
@@ -157,7 +157,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-9",
-    titre: "Thème afro-ternaire en puissance, dôme et toms",
+    titre: "Thème afro-ternaire : dôme de cymbale et toms",
     niveau: 21,
     numero: 9,
     volume: 2,
@@ -174,7 +174,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-10",
-    titre: "Indépendance en 9/8, battements différents",
+    titre: "Indépendance : rythmes en 9/8, 5 versions",
     niveau: 21,
     numero: 10,
     volume: 3,
@@ -192,7 +192,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-11",
-    titre: "Mélange binaire/ternaire en triolets de noires",
+    titre: "Thème : débit binaire et triolets de noires",
     niveau: 21,
     numero: 11,
     volume: 2,
@@ -209,7 +209,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-12",
-    titre: "Thème en doubles croches, frisé puis roulé",
+    titre: "Thème : doubles croches en 2/4, frisé puis roulé",
     niveau: 21,
     numero: 12,
     volume: 2,
@@ -227,7 +227,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-13",
-    titre: "Indépendance en 11/8, battements différents",
+    titre: "Indépendance : rythmes en 11/8, 5 versions",
     niveau: 21,
     numero: 13,
     volume: 3,
@@ -245,7 +245,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-14",
-    titre: "Thème en 6/8, frisé puis roulé",
+    titre: "Thème : croches en 6/8, frisé puis roulé",
     niveau: 21,
     numero: 14,
     volume: 2,
@@ -263,7 +263,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-15",
-    titre: "Marche et final des rigodons, quintolets",
+    titre: "Marche Ra d'ac : les 3 dianes, quintolets",
     niveau: 21,
     numero: 15,
     volume: 2,
@@ -282,7 +282,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-16",
-    titre: "Solo hommage à Tony Williams — p. 140",
+    titre: "Binaire 55 : solo de Tony Williams (1/3)",
     niveau: 21,
     numero: 16,
     volume: 3,
@@ -301,7 +301,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-17",
-    titre: "Marche et 3 dianes, sextolets/septolets",
+    titre: "Marche Ra d'ac : final, sextolets et septolets",
     niveau: 21,
     numero: 17,
     volume: 2,
@@ -320,7 +320,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-18",
-    titre: "Solo hommage à Tony Williams — p. 141",
+    titre: "Binaire 55 : solo de Tony Williams (2/3)",
     niveau: 21,
     numero: 18,
     volume: 3,
@@ -339,7 +339,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "21-19",
-    titre: "Solo hommage à Tony Williams — p. 141 (suite)",
+    titre: "Binaire 55 : solo de Tony Williams (3/3)",
     niveau: 21,
     numero: 19,
     volume: 3,
@@ -360,6 +360,6 @@ const lessons: Lesson[] = [
 
 export const niveau21: Niveau = {
   numero: 21,
-  titre: "Thèmes syncopés, indépendance, marches et solo",
+  titre: "Thèmes, mesures impaires, marche, Tony Williams",
   lessons,
 };

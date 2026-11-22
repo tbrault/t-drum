@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "22-1",
-    titre: "Frisé, roulé et indépendance en musique latine",
+    titre: "Thème latin : 4 interprétations, frisé et roulé",
     niveau: 22,
     numero: 1,
     volume: 2,
@@ -27,7 +27,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-2",
-    titre: "Déchiffrage d'une partition de big band",
+    titre: "Thème jazz big band : déchiffrer « Back Bone »",
     niveau: 22,
     numero: 2,
     volume: 2,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-3",
-    titre: "Indépendance latin-jazz, 3 interprétations",
+    titre: "Thème latin-jazz : 3 interprétations au chabada",
     niveau: 22,
     numero: 3,
     volume: 2,
@@ -62,7 +62,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-4",
-    titre: "Breaks en triples croches",
+    titre: "Coordination : breaks en triples croches",
     niveau: 22,
     numero: 4,
     volume: 3,
@@ -80,7 +80,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-5",
-    titre: "Jeu dans le style du jazz moderne",
+    titre: "Indépendance jazz moderne : triolets à 4 membres",
     niveau: 22,
     numero: 5,
     volume: 4,
@@ -98,7 +98,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-6",
-    titre: "Thème en doubles croches, frisé puis roulé",
+    titre: "Thème : doubles croches, frisé puis roulé",
     niveau: 22,
     numero: 6,
     volume: 2,
@@ -116,7 +116,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-7",
-    titre: "Solo hommage à Steve Gadd — première partie",
+    titre: "Binaire 57 : solo hommage à Steve Gadd (1/2)",
     niveau: 22,
     numero: 7,
     volume: 3,
@@ -135,7 +135,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-8",
-    titre: "Breaks ternaires mains et pieds, novolets",
+    titre: "Coordination jazz : breaks mains-pieds, novolets",
     niveau: 22,
     numero: 8,
     volume: 4,
@@ -152,7 +152,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-9",
-    titre: "Thème en 12/8, frisé puis roulé",
+    titre: "Thème : 12/8 en croches, frisé puis roulé",
     niveau: 22,
     numero: 9,
     volume: 2,
@@ -170,7 +170,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-10",
-    titre: "Solo hommage à Steve Gadd — deuxième partie",
+    titre: "Binaire 57 : solo hommage à Steve Gadd (2/2)",
     niveau: 22,
     numero: 10,
     volume: 3,
@@ -189,7 +189,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-11",
-    titre: "Breaks jazz en roulé, crash/grosse caisse",
+    titre: "Coordination jazz : breaks en roulé avec crash",
     niveau: 22,
     numero: 11,
     volume: 4,
@@ -207,7 +207,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-12",
-    titre: "Thème A, mesures 4/4 et 2/4",
+    titre: "Thème A : mesures 4/4 et 2/4, frisé et roulé",
     niveau: 22,
     numero: 12,
     volume: 2,
@@ -226,7 +226,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-13",
-    titre: "Thème B, mesures 7/8 et 2/4",
+    titre: "Thème B : mesures 7/8 et 2/4, frisé et roulé",
     niveau: 22,
     numero: 13,
     volume: 2,
@@ -245,7 +245,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-14",
-    titre: "Rythme brésilien, frisé et decrescendo du roulé",
+    titre: "Rythmes brésiliens : frevo, frisé et roulé",
     niveau: 22,
     numero: 14,
     volume: 2,
@@ -262,7 +262,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-15",
-    titre: "Solo frevo, déroulé de la partition",
+    titre: "Solo brésilien : frevo, caisse et toms (1/2)",
     niveau: 22,
     numero: 15,
     volume: 2,
@@ -279,7 +279,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "22-16",
-    titre: "Solo frevo à apprendre par cœur",
+    titre: "Solo brésilien : frevo, caisse et toms (2/2)",
     niveau: 22,
     numero: 16,
     volume: 2,
@@ -297,6 +297,6 @@ const lessons: Lesson[] = [
 
 export const niveau22: Niveau = {
   numero: 22,
-  titre: "Latin-jazz, breaks, jazz moderne, solos et frevo",
+  titre: "Latin-jazz, big band, Steve Gadd, breaks et frevo",
   lessons,
 };

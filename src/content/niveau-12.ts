@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "12-1",
-    titre: "Thème B en croches frisées",
+    titre: "Thème B : remplissage en croches frisées",
     niveau: 12,
     numero: 1,
     volume: 2,
@@ -26,7 +26,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-2",
-    titre: "Thème B en croches roulées",
+    titre: "Thème B : remplissage en croches roulées",
     niveau: 12,
     numero: 2,
     volume: 2,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-3",
-    titre: "Changements de mesures, thème A",
+    titre: "Thème A : changements de mesures 4/4 et 2/4",
     niveau: 12,
     numero: 3,
     volume: 2,
@@ -62,7 +62,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-4",
-    titre: "Lecture rythmique à la grosse caisse",
+    titre: "Thème : lecture rythmique à la grosse caisse",
     niveau: 12,
     numero: 4,
     volume: 3,
@@ -80,7 +80,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-5",
-    titre: "Phrases clés en ternaire et coordination",
+    titre: "Indépendance jazz : triolets et coordination",
     niveau: 12,
     numero: 5,
     volume: 4,
@@ -98,7 +98,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-6",
-    titre: "Thème B en triolets frisés",
+    titre: "Thème B : remplissage en triolets frisés",
     niveau: 12,
     numero: 6,
     volume: 2,
@@ -116,7 +116,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-7",
-    titre: "Thème B en triolets roulés",
+    titre: "Thème B : remplissage en triolets roulés",
     niveau: 12,
     numero: 7,
     volume: 2,
@@ -134,7 +134,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-8",
-    titre: "Art de faire chanter la cymbale ride",
+    titre: "Thème : lecture rythmique à la cymbale ride",
     niveau: 12,
     numero: 8,
     volume: 3,
@@ -151,7 +151,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-9",
-    titre: "Solo 15 (Elvin Jones), première page",
+    titre: "Solo 15 jazz : hommage à Elvin Jones (1/2)",
     niveau: 12,
     numero: 9,
     volume: 4,
@@ -170,7 +170,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-10",
-    titre: "Solo 15 (Elvin Jones), deuxième page",
+    titre: "Solo 15 jazz : hommage à Elvin Jones (2/2)",
     niveau: 12,
     numero: 10,
     volume: 4,
@@ -188,7 +188,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-11",
-    titre: "Thème en doubles croches frisées",
+    titre: "Thème : remplissage en doubles croches frisées",
     niveau: 12,
     numero: 11,
     volume: 2,
@@ -206,7 +206,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-12",
-    titre: "Thème en doubles croches roulées",
+    titre: "Thème : remplissage en doubles croches roulées",
     niveau: 12,
     numero: 12,
     volume: 2,
@@ -224,7 +224,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-13",
-    titre: "Changements de mesures, thème B",
+    titre: "Thème B : changements de mesures 4/4 et 3/4",
     niveau: 12,
     numero: 13,
     volume: 2,
@@ -242,7 +242,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-14",
-    titre: "Nuances de caisse claire dans les grooves",
+    titre: "Rythmes : notes fantômes à la caisse claire",
     niveau: 12,
     numero: 14,
     volume: 3,
@@ -259,7 +259,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-15",
-    titre: "Binaire 28, breaks et notes fantômes",
+    titre: "Binaire 28 : notes fantômes et breaks",
     niveau: 12,
     numero: 15,
     volume: 3,
@@ -276,7 +276,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-16",
-    titre: "Vocabulaire de 4/4 en jazz — p. 56",
+    titre: "Breaks jazz : 4/4 sur un blues de 24 mesures",
     niveau: 12,
     numero: 16,
     volume: 4,
@@ -293,7 +293,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-17",
-    titre: "Vocabulaire de 4/4 en jazz — p. 57",
+    titre: "Breaks jazz : 4/4 sur un standard de 32 mesures",
     niveau: 12,
     numero: 17,
     volume: 4,
@@ -312,7 +312,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-18",
-    titre: "Moulin dans les grooves et binaire 29",
+    titre: "Binaire 29 : rythmes en doigté moulin",
     niveau: 12,
     numero: 18,
     volume: 3,
@@ -330,7 +330,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-19",
-    titre: "Accents déplacés en frisé et en roulé",
+    titre: "Thème : accents déplacés en frisé et en roulé",
     niveau: 12,
     numero: 19,
     volume: 2,
@@ -349,7 +349,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-20",
-    titre: "Marche, pièce du niveau — p. 71",
+    titre: "Marche New Orleans : frisé, roulé et accents",
     niveau: 12,
     numero: 20,
     volume: 2,
@@ -368,7 +368,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-21",
-    titre: "Grooves sans battement fixe de charleston",
+    titre: "Rythmes funk et fusion : charleston variée",
     niveau: 12,
     numero: 21,
     volume: 3,
@@ -386,7 +386,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "12-22",
-    titre: "Binaire 30, pièce du niveau",
+    titre: "Binaire 30 funk et fusion : grooves et breaks",
     niveau: 12,
     numero: 22,
     volume: 3,
@@ -406,6 +406,6 @@ const lessons: Lesson[] = [
 
 export const niveau12: Niveau = {
   numero: 12,
-  titre: "Frisé, roulé, solos jazz et grooves nuancés",
+  titre: "Thèmes frisé/roulé, funk-fusion et 4/4 jazz",
   lessons,
 };

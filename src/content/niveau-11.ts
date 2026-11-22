@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "11-1",
-    titre: "Lecture en mesure 6/4",
+    titre: "Thème : mesure à 6/4, remplissage frisé et roulé",
     niveau: 11,
     numero: 1,
     volume: 2,
@@ -26,7 +26,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-2",
-    titre: "Breaks jazz en triolets frisés",
+    titre: "Breaks jazz : triolets frisés, accents et toms",
     niveau: 11,
     numero: 2,
     volume: 4,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-3",
-    titre: "Breaks jazz en triolets roulés",
+    titre: "Breaks jazz : triolets roulés, accents et toms",
     niveau: 11,
     numero: 3,
     volume: 4,
@@ -62,7 +62,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-4",
-    titre: "Triolets frisés, crash et grosse caisse",
+    titre: "Coordination jazz : triolets frisés et crash",
     niveau: 11,
     numero: 4,
     volume: 4,
@@ -80,7 +80,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-5",
-    titre: "Triolets roulés, crash et grosse caisse",
+    titre: "Coordination jazz : triolets roulés et crash",
     niveau: 11,
     numero: 5,
     volume: 4,
@@ -98,7 +98,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-6",
-    titre: "Lecture en mesure 7/4",
+    titre: "Thème : mesure à 7/4, remplissage frisé et roulé",
     niveau: 11,
     numero: 6,
     volume: 2,
@@ -116,7 +116,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-7",
-    titre: "Rythmes avec battement à la noire",
+    titre: "Rythmes : battement à la noire",
     niveau: 11,
     numero: 7,
     volume: 3,
@@ -133,7 +133,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-8",
-    titre: "Breaks sur battement à la noire",
+    titre: "Binaire 24 : battement à la noire et breaks",
     niveau: 11,
     numero: 8,
     volume: 3,
@@ -150,7 +150,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-9",
-    titre: "Breaks jazz, grosse caisse sur les temps",
+    titre: "Coordination jazz : grosse caisse sur les temps",
     niveau: 11,
     numero: 9,
     volume: 4,
@@ -168,7 +168,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-10",
-    titre: "Breaks jazz, grosse caisse en l'air",
+    titre: "Coordination jazz : grosse caisse en fin de temps",
     niveau: 11,
     numero: 10,
     volume: 4,
@@ -186,7 +186,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-11",
-    titre: "Thème binaire interprété en ternaire",
+    titre: "Thème : lecture ternaire d'un thème binaire",
     niveau: 11,
     numero: 11,
     volume: 2,
@@ -203,7 +203,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-12",
-    titre: "Battement de charleston sur les « et »",
+    titre: "Rythmes : charleston sur les « et »",
     niveau: 11,
     numero: 12,
     volume: 3,
@@ -222,7 +222,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-13",
-    titre: "Binaire 25, pièce du niveau",
+    titre: "Binaire 25 : charleston sur les « et » et breaks",
     niveau: 11,
     numero: 13,
     volume: 3,
@@ -239,7 +239,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-14",
-    titre: "Sortie du chabada traditionnel — p. 46",
+    titre: "Indépendance jazz : phrases de ride hors chabada",
     niveau: 11,
     numero: 14,
     volume: 4,
@@ -256,7 +256,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-15",
-    titre: "Sortie du chabada, triolets de noires",
+    titre: "Indépendance jazz : ride en triolets de noires",
     niveau: 11,
     numero: 15,
     volume: 4,
@@ -275,7 +275,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-16",
-    titre: "Thème ternaire, remplissage en shuffle",
+    titre: "Thème : remplissage en croches ternaires",
     niveau: 11,
     numero: 16,
     volume: 2,
@@ -293,7 +293,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-17",
-    titre: "Thème ternaire, remplissage en bâtons mêlés",
+    titre: "Thème : ternaire, remplissage en bâtons mêlés",
     niveau: 11,
     numero: 17,
     volume: 2,
@@ -311,7 +311,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-18",
-    titre: "Rythmes avec battement croche-deux doubles",
+    titre: "Rythmes : charleston en croche-deux doubles",
     niveau: 11,
     numero: 18,
     volume: 3,
@@ -330,7 +330,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-19",
-    titre: "Breaks sur battement croche-deux doubles",
+    titre: "Binaire 26 : croche-deux doubles et breaks",
     niveau: 11,
     numero: 19,
     volume: 3,
@@ -347,7 +347,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-20",
-    titre: "Sortie du chabada, ride et notes fantômes",
+    titre: "Indépendance jazz : ride et notes fantômes",
     niveau: 11,
     numero: 20,
     volume: 4,
@@ -365,7 +365,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-21",
-    titre: "Trois façons de faire sonner la ride",
+    titre: "Indépendance jazz : chabada, 3 sons de ride",
     niveau: 11,
     numero: 21,
     volume: 4,
@@ -384,7 +384,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-22",
-    titre: "Thème binaire joué d'une seule main",
+    titre: "Thème : lecture binaire de la même main",
     niveau: 11,
     numero: 22,
     volume: 2,
@@ -402,7 +402,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-23",
-    titre: "Thème ternaire joué d'une seule main",
+    titre: "Thème : lecture ternaire de la même main",
     niveau: 11,
     numero: 23,
     volume: 2,
@@ -420,7 +420,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-24",
-    titre: "Rythmes avec battement deux doubles-croche",
+    titre: "Rythmes : charleston en deux doubles-croche",
     niveau: 11,
     numero: 24,
     volume: 3,
@@ -439,7 +439,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-25",
-    titre: "Binaire 27, breaks sur deux doubles-croche",
+    titre: "Binaire 27 : deux doubles-croche et breaks",
     niveau: 11,
     numero: 25,
     volume: 3,
@@ -456,7 +456,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-26",
-    titre: "Solo 14, première page",
+    titre: "Solo 14 jazz : triolets roulés et chabada (1/2)",
     niveau: 11,
     numero: 26,
     volume: 4,
@@ -475,7 +475,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "11-27",
-    titre: "Solo 14, deuxième page",
+    titre: "Solo 14 jazz : triolets roulés et chabada (2/2)",
     niveau: 11,
     numero: 27,
     volume: 4,
@@ -496,6 +496,6 @@ const lessons: Lesson[] = [
 
 export const niveau11: Niveau = {
   numero: 11,
-  titre: "Breaks jazz, chabada, battements et thèmes",
+  titre: "Breaks jazz, Solo 14, Binaires 24 à 27, thèmes",
   lessons,
 };

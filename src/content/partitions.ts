@@ -85,10 +85,45 @@ export function libellePage({ source, page }: PagePartition): string {
 }
 
 /**
+ * Pages du livret d'annexes de chaque leçon qui y renvoie. Les consignes
+ * disent seulement « Annexe. » : la page a été retrouvée par son en-tête
+ * (« Niveau 20 vidéo n.5 », « Le boléro de Ravel », « Le Train »…). Celle des
+ * leçons 21-8, 21-9 et 21-11 (« Thème rythmique ») est déduite : c'est la
+ * seule page sans niveau, rangée entre celles des niveaux 20 et 22.
+ */
+const PAGES_ANNEXES: Record<string, number[]> = {
+  "8-8": [2],
+  "13-17": [3],
+  "18-10": [4],
+  "19-13": [6],
+  "19-14": [7],
+  "20-4": [8],
+  "20-6": [9],
+  "20-7": [9],
+  "20-9": [10],
+  "20-11": [11],
+  "20-16": [12],
+  "21-8": [13],
+  "21-9": [13],
+  "21-11": [13],
+  "22-1": [14],
+  "22-2": [15, 16, 17, 18],
+  "22-3": [19],
+  "22-4": [20],
+  "22-14": [21],
+  "22-15": [22],
+  "22-16": [23],
+  "23-1": [24],
+  "23-9": [24],
+  "23-17": [25],
+  "23-20": [25],
+};
+
+/**
  * Pages de partition d'une leçon, lues dans ses consignes : « Volume 3 pages
  * 18 et 19. », « Volume 4, page 16 — Solo 4. », « Volume 2 Thème A de la page
- * 189. », « Annexe. »… Quand une leçon renvoie aux annexes sans dire quelle
- * page, on propose le livret à partir de sa première page de partition.
+ * 189. », « Annexe. »… Une leçon qui renvoie aux annexes prend ses pages dans
+ * `PAGES_ANNEXES` ; à défaut, le livret s'ouvre à sa première partition.
  */
 export function pagesDeLecon(lesson: Lesson): PagePartition[] {
   const texte = lesson.consignes.partitions ?? "";
@@ -109,7 +144,11 @@ export function pagesDeLecon(lesson: Lesson): PagePartition[] {
       }
     }
   }
-  if (/annexe/i.test(texte)) pages.push({ source: "annexes", page: 3 });
+  if (/annexe/i.test(texte)) {
+    for (const page of PAGES_ANNEXES[lesson.id] ?? [3]) {
+      pages.push({ source: "annexes", page });
+    }
+  }
   return pages;
 }
 

@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "23-1",
-    titre: "Pièce de caisse claire — lignes 1 à 6",
+    titre: "Caisse claire : Le Train (1/4)",
     niveau: 23,
     numero: 1,
     volume: 2,
@@ -26,7 +26,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-2",
-    titre: "Vocabulaire ternaire en 3 temps avec ostinato",
+    titre: "Thème valse jazz : syncopes, ostinato aux pieds",
     niveau: 23,
     numero: 2,
     volume: 2,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-3",
-    titre: "Valse jazz, indépendance ternaire en 3 temps",
+    titre: "Indépendance valse jazz : thème syncopé",
     niveau: 23,
     numero: 3,
     volume: 2,
@@ -63,7 +63,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-4",
-    titre: "Vocabulaire ternaire en 3 temps, croches piano",
+    titre: "Thème valse jazz : croches ternaires piano, toms",
     niveau: 23,
     numero: 4,
     volume: 2,
@@ -82,7 +82,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-5",
-    titre: "Vocabulaire ternaire en 3 temps, remplissage piano",
+    titre: "Thème valse jazz : remplissage piano, toms",
     niveau: 23,
     numero: 5,
     volume: 2,
@@ -101,7 +101,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-6",
-    titre: "Durées de notes d'un tutti de cuivres",
+    titre: "Thème valse jazz : durées d'un tutti de cuivres",
     niveau: 23,
     numero: 6,
     volume: 2,
@@ -118,7 +118,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-7",
-    titre: "Solo hommage à Dave Weckl — début",
+    titre: "Binaire 56 : solo de Dave Weckl (1/2)",
     niveau: 23,
     numero: 7,
     volume: 3,
@@ -136,7 +136,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-8",
-    titre: "Solo 21, indépendance ternaire — p. 96",
+    titre: "Solo 21 jazz : hommage à Tony Williams (1/2)",
     niveau: 23,
     numero: 8,
     volume: 4,
@@ -155,7 +155,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-9",
-    titre: "Pièce de caisse claire — lignes 7 à 12",
+    titre: "Caisse claire : Le Train (2/4)",
     niveau: 23,
     numero: 9,
     volume: 2,
@@ -173,7 +173,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-10",
-    titre: "Solo hommage à Dave Weckl — 4e ligne",
+    titre: "Binaire 56 : solo de Dave Weckl (2/2)",
     niveau: 23,
     numero: 10,
     volume: 3,
@@ -191,7 +191,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-11",
-    titre: "Solo 21, indépendance ternaire — p. 97",
+    titre: "Solo 21 jazz : hommage à Tony Williams (2/2)",
     niveau: 23,
     numero: 11,
     volume: 4,
@@ -210,7 +210,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-12",
-    titre: "Figures syncopées complexes en 3 temps",
+    titre: "Thème valse jazz : syncopes complexes, ostinato",
     niveau: 23,
     numero: 12,
     volume: 4,
@@ -228,7 +228,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-13",
-    titre: "Valse jazz, phrases syncopées plus complexes",
+    titre: "Indépendance valse jazz : thème syncopé complexe",
     niveau: 23,
     numero: 13,
     volume: 4,
@@ -247,7 +247,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-14",
-    titre: "Tutti de cuivres, figures plus complexes",
+    titre: "Thème valse jazz : tutti de cuivres complexe",
     niveau: 23,
     numero: 14,
     volume: 4,
@@ -264,7 +264,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-15",
-    titre: "Coordination mains/pieds en hard bop",
+    titre: "Solo 22 hard bop : coordination mains/pieds",
     niveau: 23,
     numero: 15,
     volume: 4,
@@ -282,7 +282,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-16",
-    titre: "Roulé mains/pieds en hard bop",
+    titre: "Solo 23 hard bop : roulé mains/pieds",
     niveau: 23,
     numero: 16,
     volume: 4,
@@ -301,7 +301,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-17",
-    titre: "Pièce de caisse claire — lignes 13 à 18",
+    titre: "Caisse claire : Le Train (3/4)",
     niveau: 23,
     numero: 17,
     volume: 2,
@@ -319,7 +319,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-18",
-    titre: "Chabada binaire et 4/4 en hard bop",
+    titre: "Solo 24 hard bop : chabada binaire et 4/4",
     niveau: 23,
     numero: 18,
     volume: 4,
@@ -337,7 +337,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-19",
-    titre: "Triptyque hard bop en C barré — p. 115 à 119",
+    titre: "Solo 22-23-24 hard bop : triptyque enchaîné",
     niveau: 23,
     numero: 19,
     volume: 4,
@@ -354,7 +354,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "23-20",
-    titre: "Pièce de caisse claire — lignes 19 à 24",
+    titre: "Caisse claire : Le Train (4/4)",
     niveau: 23,
     numero: 20,
     volume: 2,
@@ -374,6 +374,6 @@ const lessons: Lesson[] = [
 
 export const niveau23: Niveau = {
   numero: 23,
-  titre: "Caisse claire, valse jazz, solos et hard bop",
+  titre: "Le Train, valse jazz, Dave Weckl et hard bop",
   lessons,
 };

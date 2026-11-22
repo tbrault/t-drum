@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "18-1",
-    titre: "Débits en frisé, quintolets et septolets",
+    titre: "Caisse claire : précision, noire à triple croche",
     niveau: 18,
     numero: 1,
     volume: 2,
@@ -27,7 +27,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-2",
-    titre: "Découverte de la mesure 13/8",
+    titre: "Thème : mesure 13/8 en frisé puis roulé",
     niveau: 18,
     numero: 2,
     volume: 2,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-3",
-    titre: "Lecture à la grosse caisse avec breaks",
+    titre: "Thème : grosse caisse et charleston mi-ouverte",
     niveau: 18,
     numero: 3,
     volume: 3,
@@ -63,7 +63,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-4",
-    titre: "Phrases clés en ternaire avec chabada",
+    titre: "Indépendance jazz : triolets caisse/grosse caisse",
     niveau: 18,
     numero: 4,
     volume: 4,
@@ -80,7 +80,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-5",
-    titre: "Mélange des débits frisé et roulé",
+    titre: "Thème : frisé et roulé alternés, trois débits",
     niveau: 18,
     numero: 5,
     volume: 2,
@@ -98,7 +98,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-6",
-    titre: "Coordination grosse caisse et cymbales crash",
+    titre: "Coordination : grosse caisse + crash en roulé",
     niveau: 18,
     numero: 6,
     volume: 3,
@@ -115,7 +115,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-7",
-    titre: "Motifs jazz, grosse caisse et ride",
+    titre: "Coordination jazz : grosse caisse et ride",
     niveau: 18,
     numero: 7,
     volume: 4,
@@ -132,7 +132,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-8",
-    titre: "Hommage aux batteurs rock des années 1970",
+    titre: "Binaire 47 rock : hommage aux batteurs des 70s",
     niveau: 18,
     numero: 8,
     volume: 3,
@@ -150,7 +150,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-9",
-    titre: "Motifs jazz, mains et pieds aux toms",
+    titre: "Coordination jazz : triolets mains/pieds, toms",
     niveau: 18,
     numero: 9,
     volume: 4,
@@ -168,7 +168,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-10",
-    titre: "Rythmes typiques, découverte de la clave",
+    titre: "Rythmes afro-cubains : bembé et clave en 6/8",
     niveau: 18,
     numero: 10,
     volume: 2,
@@ -185,7 +185,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-11",
-    titre: "Changements de débit en frisé",
+    titre: "Thème : changements de débit en frisé",
     niveau: 18,
     numero: 11,
     volume: 2,
@@ -202,7 +202,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-12",
-    titre: "Lecture à la grosse caisse en 12/8",
+    titre: "Thème : lecture à la grosse caisse en 12/8",
     niveau: 18,
     numero: 12,
     volume: 3,
@@ -221,7 +221,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-13",
-    titre: "Motifs jazz en frisé, accents aux cymbales",
+    titre: "Coordination jazz : triolets frisés et crash",
     niveau: 18,
     numero: 13,
     volume: 4,
@@ -239,7 +239,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-14",
-    titre: "Changements de débit en roulé",
+    titre: "Thème : changements de débit en roulé",
     niveau: 18,
     numero: 14,
     volume: 2,
@@ -256,7 +256,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-15",
-    titre: "Marche et rigodon 4, étude du niveau",
+    titre: "Marche : Rigodon 4, sextolets et quintolets",
     niveau: 18,
     numero: 15,
     volume: 2,
@@ -275,7 +275,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "18-16",
-    titre: "Marche et rigodon 3, étude du niveau",
+    titre: "Marche : Rigodon 3, sextolets, triolet et fla",
     niveau: 18,
     numero: 16,
     volume: 2,
@@ -296,6 +296,6 @@ const lessons: Lesson[] = [
 
 export const niveau18: Niveau = {
   numero: 18,
-  titre: "Frisé, roulé, grosse caisse, jeu jazz et clave",
+  titre: "Débits frisé/roulé, rock 70s, jazz, bembé",
   lessons,
 };

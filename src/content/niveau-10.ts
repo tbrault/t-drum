@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "10-1",
-    titre: "Thème en croches frisées, nuance piano",
+    titre: "Thème : remplissage en croches frisées, piano",
     niveau: 10,
     numero: 1,
     volume: 2,
@@ -26,7 +26,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-2",
-    titre: "Thème en croches roulées",
+    titre: "Thème : remplissage en croches roulées",
     niveau: 10,
     numero: 2,
     volume: 2,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-3",
-    titre: "Binaire 19, enchaînement de grooves",
+    titre: "Binaire 19 : solo rythmique, grooves syncopés",
     niveau: 10,
     numero: 3,
     volume: 3,
@@ -62,7 +62,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-4",
-    titre: "Binaire 20, récapitulation rythmes et breaks",
+    titre: "Binaire 20 : intro aux toms, rythmes et breaks",
     niveau: 10,
     numero: 4,
     volume: 3,
@@ -79,7 +79,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-5",
-    titre: "Indépendance en 4/4, espace sonore et silences",
+    titre: "Indépendance jazz : triolets pleins et silences",
     niveau: 10,
     numero: 5,
     volume: 4,
@@ -97,7 +97,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-6",
-    titre: "Thème en triolets frisés, nuance piano",
+    titre: "Thème : remplissage en triolets frisés, piano",
     niveau: 10,
     numero: 6,
     volume: 2,
@@ -115,7 +115,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-7",
-    titre: "Thème en triolets roulés",
+    titre: "Thème : remplissage en triolets roulés",
     niveau: 10,
     numero: 7,
     volume: 2,
@@ -133,7 +133,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-8",
-    titre: "Rythmes binaire-ternaire avec deux doigtés",
+    titre: "Rythmes blues-rock et shuffle-rock : 2 doigtés",
     niveau: 10,
     numero: 8,
     volume: 3,
@@ -150,7 +150,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-9",
-    titre: "Shuffle-rock, ternaire avec l'énergie du rock",
+    titre: "Binaire 21 shuffle-rock : cycles et breaks",
     niveau: 10,
     numero: 9,
     volume: 3,
@@ -168,7 +168,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-10",
-    titre: "Coordination mains et pieds, breaks en jazz",
+    titre: "Breaks jazz : coordination mains et pieds",
     niveau: 10,
     numero: 10,
     volume: 4,
@@ -186,7 +186,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-11",
-    titre: "Solo 13, pièce du niveau",
+    titre: "Solo 13 jazz : chabada, breaks et endurance",
     niveau: 10,
     numero: 11,
     volume: 4,
@@ -205,7 +205,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-12",
-    titre: "Nuances en triolets roulés",
+    titre: "Caisse claire : endurance et nuances en triolets",
     niveau: 10,
     numero: 12,
     volume: 2,
@@ -222,7 +222,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-13",
-    titre: "Marche de référence et zones de frappe",
+    titre: "Marche 1er Empire : Le Rigodon, triolets roulés",
     niveau: 10,
     numero: 13,
     volume: 2,
@@ -240,7 +240,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-14",
-    titre: "Synchronisation des sons en doubles croches",
+    titre: "Rythmes : charleston en doubles croches frisées",
     niveau: 10,
     numero: 14,
     volume: 3,
@@ -258,7 +258,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "10-15",
-    titre: "Breaks dans les grooves en doubles croches",
+    titre: "Binaire 22 : doubles croches frisées et breaks",
     niveau: 10,
     numero: 15,
     volume: 3,
@@ -277,6 +277,6 @@ const lessons: Lesson[] = [
 
 export const niveau10: Niveau = {
   numero: 10,
-  titre: "Thèmes, nuances, grooves, shuffle-rock et jazz",
+  titre: "Thèmes roulés, shuffle-rock, jazz et Rigodon",
   lessons,
 };

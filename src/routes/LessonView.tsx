@@ -360,7 +360,7 @@ function PagesPartition({
               )}
             </div>
             <div className="mt-1.5 font-mono text-xs text-ink-muted group-hover:text-accent">
-              {p.source === "annexes" ? "Annexes" : `p. ${p.page}`}
+              {p.source === "annexes" ? `Annexe p. ${p.page}` : `p. ${p.page}`}
             </div>
           </button>
         ))}

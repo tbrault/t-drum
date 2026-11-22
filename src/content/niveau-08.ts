@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "8-1",
-    titre: "Moulin en nuances et notes fantômes",
+    titre: "Caisse claire : moulin accentué, notes fantômes",
     niveau: 8,
     numero: 1,
     volume: 2,
@@ -26,7 +26,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-2",
-    titre: "Breaks mains et pieds en doubles croches",
+    titre: "Coordination : breaks mains-pieds en doubles",
     niveau: 8,
     numero: 2,
     volume: 3,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-3",
-    titre: "Binaire 13, breaks mains et pieds",
+    titre: "Binaire 13 : rythme syncopé, breaks mains-pieds",
     niveau: 8,
     numero: 3,
     volume: 3,
@@ -60,7 +60,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-4",
-    titre: "Indépendance caisse claire en triolets de croches",
+    titre: "Indépendance jazz : caisse claire en triolets",
     niveau: 8,
     numero: 4,
     volume: 4,
@@ -78,7 +78,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-5",
-    titre: "Solo 7, récapitulation en ternaire",
+    titre: "Solo 7 jazz : chabada, breaks en triolets",
     niveau: 8,
     numero: 5,
     volume: 4,
@@ -96,7 +96,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-6",
-    titre: "Double moulin et triple moulin",
+    titre: "Caisse claire : double et triple moulin",
     niveau: 8,
     numero: 6,
     volume: 2,
@@ -113,7 +113,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-7",
-    titre: "Frisé de 4, triolets de doubles croches",
+    titre: "Caisse claire : frisé de 4 et marche",
     niveau: 8,
     numero: 7,
     volume: 2,
@@ -131,7 +131,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-8",
-    titre: "Marche de Ravel en frisé de 4",
+    titre: "Marche : Boléro de Ravel, frisé de 4",
     niveau: 8,
     numero: 8,
     volume: 2,
@@ -148,7 +148,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-9",
-    titre: "Breaks mains et pieds avec les toms",
+    titre: "Coordination : breaks mains-pieds sur les toms",
     niveau: 8,
     numero: 9,
     volume: 3,
@@ -164,7 +164,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-10",
-    titre: "Binaire p. 35, breaks avec les toms",
+    titre: "Binaire 14 : rythme syncopé, breaks sur les toms",
     niveau: 8,
     numero: 10,
     volume: 3,
@@ -180,7 +180,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-11",
-    titre: "Indépendance des 4 membres en triolets",
+    titre: "Indépendance jazz : 4 membres en triolets",
     niveau: 8,
     numero: 11,
     volume: 4,
@@ -198,7 +198,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-12",
-    titre: "Solo 9, indépendance des 4 membres",
+    titre: "Solo 9 jazz : chabada, caisse et grosse caisse",
     niveau: 8,
     numero: 12,
     volume: 4,
@@ -216,7 +216,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-13",
-    titre: "Nuances en croches, doigté frisé",
+    titre: "Caisse claire : nuances en croches, frisé",
     niveau: 8,
     numero: 13,
     volume: 2,
@@ -235,7 +235,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-14",
-    titre: "Nuances en croches, doigté roulé",
+    titre: "Caisse claire : nuances en croches, roulé",
     niveau: 8,
     numero: 14,
     volume: 2,
@@ -254,7 +254,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-15",
-    titre: "Jeu en mesure 5/4",
+    titre: "Thème : mesure à 5/4, remplissage frisé et roulé",
     niveau: 8,
     numero: 15,
     volume: 2,
@@ -271,7 +271,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-16",
-    titre: "Breaks mains et pieds avec silences",
+    titre: "Coordination : breaks mains-pieds avec silences",
     niveau: 8,
     numero: 16,
     volume: 3,
@@ -287,7 +287,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-17",
-    titre: "Binaire 15, breaks avec silences",
+    titre: "Binaire 15 : rythme syncopé, breaks à silences",
     niveau: 8,
     numero: 17,
     volume: 3,
@@ -303,7 +303,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-18",
-    titre: "Indépendance des 4 membres avec les toms",
+    titre: "Indépendance jazz : 4 membres avec les toms",
     niveau: 8,
     numero: 18,
     volume: 4,
@@ -321,7 +321,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "8-19",
-    titre: "Solo 10, indépendance avec les toms",
+    titre: "Solo 10 jazz : chabada, toms et grosse caisse",
     niveau: 8,
     numero: 19,
     volume: 4,
@@ -341,6 +341,6 @@ const lessons: Lesson[] = [
 
 export const niveau08: Niveau = {
   numero: 8,
-  titre: "Moulins, nuances, breaks et indépendance ternaire",
+  titre: "Moulins, breaks mains-pieds et indépendance jazz",
   lessons,
 };

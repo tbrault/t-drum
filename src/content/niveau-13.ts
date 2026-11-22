@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "13-1",
-    titre: "Coups en répétition et roulement en nuances",
+    titre: "Caisse claire : coups répétés, frisé, roulement",
     niveau: 13,
     numero: 1,
     volume: 2,
@@ -26,7 +26,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-2",
-    titre: "Crash et grosse caisse en doubles croches",
+    titre: "Coordination : crash + grosse caisse en doubles",
     niveau: 13,
     numero: 2,
     volume: 3,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-3",
-    titre: "4/4 plus difficiles en jazz — p. 58",
+    titre: "Breaks jazz : les 4/4, triolets et toms (p. 58)",
     niveau: 13,
     numero: 3,
     volume: 4,
@@ -63,7 +63,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-4",
-    titre: "4/4 plus difficiles en jazz — p. 59",
+    titre: "Breaks jazz : les 4/4, syncopes et crash (p. 59)",
     niveau: 13,
     numero: 4,
     volume: 4,
@@ -82,7 +82,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-5",
-    titre: "Changements de mesures, thème A",
+    titre: "Thème A : changements de mesure (4/4, 2/4, 3/4)",
     niveau: 13,
     numero: 5,
     volume: 2,
@@ -100,7 +100,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-6",
-    titre: "Binaire 31, rythmes et breaks pop/rock",
+    titre: "Binaire 31 pop/rock : charleston à contretemps",
     niveau: 13,
     numero: 6,
     volume: 3,
@@ -117,7 +117,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-7",
-    titre: "Découverte du jeu en big band",
+    titre: "Thème jazz big band : lecture sur chabada (1/2)",
     niveau: 13,
     numero: 7,
     volume: 4,
@@ -135,7 +135,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-8",
-    titre: "Changements de mesures, thème B",
+    titre: "Thème B : changements de mesure (3/4, 2/4)",
     niveau: 13,
     numero: 8,
     volume: 2,
@@ -153,7 +153,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-9",
-    titre: "Lecture du solfège syncopé — p. 164",
+    titre: "Thème : lecture syncopée en 2/4",
     niveau: 13,
     numero: 9,
     volume: 2,
@@ -171,7 +171,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-10",
-    titre: "Crash et grosse caisse sans remplissage",
+    titre: "Coordination : crash sans remplissage",
     niveau: 13,
     numero: 10,
     volume: 3,
@@ -189,7 +189,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-11",
-    titre: "Jeu en big band (suite)",
+    titre: "Thème jazz big band : lecture sur chabada (2/2)",
     niveau: 13,
     numero: 11,
     volume: 4,
@@ -207,7 +207,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-12",
-    titre: "Solfège syncopé binaire et ternaire — p. 166",
+    titre: "Thème : lecture syncopée en 4/4 ou 2/2 (p. 166)",
     niveau: 13,
     numero: 12,
     volume: 2,
@@ -226,7 +226,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-13",
-    titre: "Solfège syncopé binaire et ternaire — p. 167",
+    titre: "Thème : lecture syncopée en 4/4 ou 2/2 (p. 167)",
     niveau: 13,
     numero: 13,
     volume: 2,
@@ -245,7 +245,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-14",
-    titre: "Thème avec remplissage en moulin",
+    titre: "Thème A : remplissage en moulin, nuance piano",
     niveau: 13,
     numero: 14,
     volume: 2,
@@ -263,7 +263,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-15",
-    titre: "Binaire 32, pièce du niveau",
+    titre: "Binaire 32 pop/rock : charleston en doubles",
     niveau: 13,
     numero: 15,
     volume: 3,
@@ -281,7 +281,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-16",
-    titre: "Big band, solfège syncopé en ternaire",
+    titre: "Thème jazz big band : p. 63 à la caisse claire",
     niveau: 13,
     numero: 16,
     volume: 4,
@@ -300,7 +300,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-17",
-    titre: "Marche dans le style brésilien",
+    titre: "Marche brésilienne : accents et roulés en 2/4",
     niveau: 13,
     numero: 17,
     volume: 2,
@@ -318,7 +318,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "13-18",
-    titre: "Big band, syncopé et durées de notes",
+    titre: "Thème jazz big band : durées de notes (p. 62-63)",
     niveau: 13,
     numero: 18,
     volume: 4,
@@ -339,6 +339,6 @@ const lessons: Lesson[] = [
 
 export const niveau13: Niveau = {
   numero: 13,
-  titre: "Big band, solfège syncopé, 4/4 et breaks pop/rock",
+  titre: "Jazz big band, lecture syncopée, binaires pop/rock",
   lessons,
 };

@@ -8,7 +8,7 @@ import type { Lesson, Niveau } from "./types";
 const lessons: Lesson[] = [
   {
     id: "19-1",
-    titre: "Remplissage moulin, triolets de la même main",
+    titre: "Caisse claire : moulin et triolets même main",
     niveau: 19,
     numero: 1,
     volume: 2,
@@ -26,7 +26,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-2",
-    titre: "Mélange de mesures 2/4, 4/4 et 5/8",
+    titre: "Thème : mesures mêlées 2/4, 4/4 et 5/8",
     niveau: 19,
     numero: 2,
     volume: 2,
@@ -44,7 +44,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-3",
-    titre: "Chant cymbale en 12/8 et polyrythmie",
+    titre: "Indépendance : lecture à la cymbale en 12/8",
     niveau: 19,
     numero: 3,
     volume: 3,
@@ -63,7 +63,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-4",
-    titre: "Remplissage moulin, triolets en frisé",
+    titre: "Caisse claire : moulin et triolets en frisé",
     niveau: 19,
     numero: 4,
     volume: 2,
@@ -81,7 +81,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-5",
-    titre: "Frisé et quintolets, changement de débit",
+    titre: "Caisse claire : frisé et quintolets (1/2)",
     niveau: 19,
     numero: 5,
     volume: 2,
@@ -100,7 +100,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-6",
-    titre: "Frisé et quintolets, changement de débit (suite)",
+    titre: "Caisse claire : frisé et quintolets (2/2)",
     niveau: 19,
     numero: 6,
     volume: 2,
@@ -119,7 +119,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-7",
-    titre: "Grooves dans l'esprit blues et soul",
+    titre: "Rythmes blues : grooves 12/8, doubles croches",
     niveau: 19,
     numero: 7,
     volume: 3,
@@ -138,7 +138,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-8",
-    titre: "Solfège syncopé en binaire et en ternaire",
+    titre: "Thème : lecture syncopée, binaire et ternaire",
     niveau: 19,
     numero: 8,
     volume: 2,
@@ -157,7 +157,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-9",
-    titre: "Groove binaire/ternaire et rythme « Rosanna »",
+    titre: "Rythmes shuffle : groove ternaire et « Rosanna »",
     niveau: 19,
     numero: 9,
     volume: 3,
@@ -176,7 +176,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-10",
-    titre: "Marche et rigodon 6, maîtrise des fla",
+    titre: "Marche : rigodon, sextolets et fla",
     niveau: 19,
     numero: 10,
     volume: 2,
@@ -195,7 +195,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-11",
-    titre: "Groove binaire/ternaire au double-moulin",
+    titre: "Rythmes shuffle : groove ternaire, double-moulin",
     niveau: 19,
     numero: 11,
     volume: 3,
@@ -214,7 +214,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-12",
-    titre: "Marche et rigodon 5, sextolets/septolets",
+    titre: "Marche : rigodon, sextolets et septolets",
     niveau: 19,
     numero: 12,
     volume: 2,
@@ -233,7 +233,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-13",
-    titre: "Rythmes typiques, 2 versions plus recherchées",
+    titre: "Rythmes afro-cubains : bembé en 6/8, 2 versions",
     niveau: 19,
     numero: 13,
     volume: 4,
@@ -251,7 +251,7 @@ const lessons: Lesson[] = [
   },
   {
     id: "19-14",
-    titre: "Breaks pour le rythme bembe",
+    titre: "Breaks afro-cubains : pour le bembé en 6/8",
     niveau: 19,
     numero: 14,
     volume: 4,
@@ -271,6 +271,6 @@ const lessons: Lesson[] = [
 
 export const niveau19: Niveau = {
   numero: 19,
-  titre: "Remplissage, groove, lecture syncopée et marches",
+  titre: "Blues 12/8, shuffle « Rosanna », rigodon et bembé",
   lessons,
 };
