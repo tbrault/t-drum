@@ -5,7 +5,7 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { getNiveau } from "@/content";
 import type { Volume } from "@/content/types";
 import { VOLUME_COLOR } from "@/lib/meta";
-import { niveauStats } from "@/lib/stats";
+import { compte, niveauStats } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import {
   progressStore,
@@ -66,11 +66,18 @@ export function NiveauView({ numero, onDashboard, onOpenLesson }: Props) {
             {stats.pct}%
           </div>
           <div className="font-mono text-xs uppercase tracking-widest text-ink-faint">
-            {stats.acquises}/{stats.total} acquises
+            <span className={cn(stats.validees > 0 && "text-done")}>
+              {compte(stats.validees, "validée")}
+            </span>
+            {" · "}
+            <span className={cn(stats.maitrisees > 0 && "text-master")}>
+              {compte(stats.maitrisees, "maîtrisée")}
+            </span>
+            {` · ${stats.total} leçons`}
           </div>
         </div>
       </header>
-      <ProgressBar pct={stats.pct} className="mb-10 h-2.5" />
+      <ProgressBar stats={stats} className="mb-10 h-2.5" />
 
       <div className="space-y-8">
         {VOLUMES.map((vol) => {

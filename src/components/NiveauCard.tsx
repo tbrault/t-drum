@@ -1,6 +1,6 @@
 import { ArrowUpRight, Lock } from "lucide-react";
 import type { Niveau } from "@/content/types";
-import type { Stats } from "@/lib/stats";
+import { compte, type Stats } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import { ProgressBar } from "./ProgressBar";
 
@@ -54,13 +54,23 @@ export function NiveauCard({ niveau, titre, stats, onOpen }: Props) {
       {locked ? (
         <div className="h-2 w-full rounded-full bg-ground" />
       ) : (
-        <ProgressBar pct={stats.pct} />
+        <ProgressBar stats={stats} />
       )}
 
       <div className="flex items-center justify-between font-mono text-xs text-ink-faint tabular-nums">
-        <span>
-          {locked ? "—" : `${stats.acquises}/${stats.total} acquises`}
-        </span>
+        {locked ? (
+          <span>—</span>
+        ) : (
+          <span>
+            <span className={cn(stats.validees > 0 && "text-done")}>
+              {compte(stats.validees, "validée")}
+            </span>
+            {" · "}
+            <span className={cn(stats.maitrisees > 0 && "text-master")}>
+              {compte(stats.maitrisees, "maîtrisée")}
+            </span>
+          </span>
+        )}
         <span className={cn(complete ? "text-done" : "text-accent")}>
           {locked ? "" : `${stats.pct}%`}
         </span>

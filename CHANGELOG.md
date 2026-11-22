@@ -5,6 +5,18 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.11.0 — 2026-11-22
+
+### Modifié
+
+- Barres de progression : chaque barre (accueil, carte d'un niveau, page
+  d'un niveau) est en trois morceaux aux couleurs des statuts — bleu pour
+  les leçons maîtrisées, vert pour les validées, ambre pour celles en
+  cours. Sa longueur totale reste le pourcentage affiché (une leçon en
+  cours compte pour moitié).
+- Compteurs : « acquises » est remplacé par deux nombres, validées et
+  maîtrisées, à l'accueil comme sur les niveaux.
+
 ## 1.10.0 — 2026-11-22
 
 ### Ajouté

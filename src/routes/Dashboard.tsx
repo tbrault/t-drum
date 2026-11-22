@@ -51,7 +51,12 @@ export function Dashboard({
         <div className="card mt-7 rounded-2xl p-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex items-baseline gap-6">
-              <Stat value={String(global.acquises)} label="acquises" />
+              <Stat value={String(global.validees)} label="validées" />
+              <Stat
+                value={String(global.maitrisees)}
+                label="maîtrisées"
+                accent="master"
+              />
               <Stat
                 value={String(global.enCours)}
                 label="en cours"
@@ -73,7 +78,7 @@ export function Dashboard({
               </div>
             </div>
           </div>
-          <ProgressBar pct={global.pct} className="mt-5 h-2.5" />
+          <ProgressBar stats={global} className="mt-5 h-2.5" />
         </div>
       </header>
 
@@ -103,14 +108,16 @@ function Stat({
 }: {
   value: string;
   label: string;
-  accent?: "accent" | "wip" | "faint";
+  accent?: "accent" | "wip" | "master" | "faint";
 }) {
   const color =
     accent === "wip"
       ? "text-wip"
-      : accent === "faint"
-        ? "text-ink"
-        : "text-done";
+      : accent === "master"
+        ? "text-master"
+        : accent === "faint"
+          ? "text-ink"
+          : "text-done";
   return (
     <div>
       <div
