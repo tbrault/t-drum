@@ -54,6 +54,32 @@
   --color-vol4: oklch(0.72 0.17 350);
 
   --radius: 0.625rem;
+
+  /*
+    Rappel : l'alerte de révisions se secoue brièvement à l'affichage puis
+    toutes les 10 secondes, et reste immobile le reste du temps.
+  */
+  --animate-rappel: rappel 10s ease-in-out infinite;
+
+  @keyframes rappel {
+    0%,
+    8%,
+    100% {
+      transform: none;
+    }
+    1.5% {
+      transform: rotate(-5deg) scale(1.06);
+    }
+    3% {
+      transform: rotate(5deg) scale(1.06);
+    }
+    4.5% {
+      transform: rotate(-4deg) scale(1.04);
+    }
+    6% {
+      transform: rotate(3deg) scale(1.02);
+    }
+  }
 }
 
 @layer base {

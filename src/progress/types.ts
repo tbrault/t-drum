@@ -56,7 +56,10 @@ export interface Partie {
 export interface Revision {
   /** Date de la dernière révision/acquisition (ISO "YYYY-MM-DD"). */
   lastReviewed: string;
-  /** Palier dans la suite d'intervalles de révision. */
+  /**
+   * Palier dans les délais de révision du statut de la leçon ; négatif
+   * après une révision ratée (retour au délai le plus court).
+   */
   step: number;
 }
 

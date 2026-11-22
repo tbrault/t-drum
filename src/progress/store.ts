@@ -8,7 +8,7 @@ import {
   type Zone,
 } from "@/content/partitions";
 import { todayISO } from "@/lib/dates";
-import { REVISION_INTERVALS } from "@/lib/revision";
+import { apresRevision, type Resultat } from "@/lib/revision";
 import { estAcquise, statutAuto } from "@/lib/statut";
 import {
   defaultProgress,
@@ -345,18 +345,30 @@ class ProgressStore {
   }
 
   /**
-   * Change le statut. Le suivi de révision démarre à la première validation
-   * et est conservé si la leçon repasse « en cours » (ex. rythme ajouté).
+   * Change le statut. Chaque passage à « validée » ou « maîtrisée » ouvre le
+   * calendrier de révision de ce statut à son premier délai. Le suivi est
+   * gardé (mais en sommeil) si la leçon repasse « en cours ».
    */
   setStatut(lessonId: string, statut: Statut): void {
     const current = this.get(lessonId);
-    const revision =
-      current.revision ??
-      (estAcquise(statut) ? { lastReviewed: todayISO(), step: 0 } : undefined);
+    const demarre =
+      estAcquise(statut) && (statut !== current.statut || !current.revision);
+    const revision = demarre
+      ? { lastReviewed: todayISO(), step: 0 }
+      : current.revision;
     this.set(lessonId, { statut, revision });
   }
 
-  /** Ajoute une session de pratique ; fait avancer la révision si acquise. */
+  /** Note la révision du jour : le prochain délai en dépend. */
+  noterRevision(lessonId: string, resultat: Resultat): void {
+    const p = this.get(lessonId);
+    if (!estAcquise(p.statut) || !p.revision) return;
+    this.set(lessonId, {
+      revision: apresRevision(p.statut, p.revision, resultat),
+    });
+  }
+
+  /** Ajoute une session de pratique. */
   addSession(lessonId: string, date: string, minutes: number): void {
     if (minutes <= 0) return;
     this.sessions = [
@@ -364,20 +376,6 @@ class ProgressStore {
       { id: newId(), lessonId, date, minutes },
     ];
     this.syncStatut(lessonId);
-    // Répétition espacée : pratiquer une leçon acquise un nouveau jour = révision.
-    const p = this.get(lessonId);
-    if (
-      estAcquise(p.statut) &&
-      p.revision &&
-      p.revision.lastReviewed !== date
-    ) {
-      this.set(lessonId, {
-        revision: {
-          lastReviewed: date,
-          step: Math.min(p.revision.step + 1, REVISION_INTERVALS.length - 1),
-        },
-      });
-    }
     this.emit();
     this.scheduleSave();
   }

@@ -66,3 +66,9 @@ export function formatDuree(minutes: number): string {
   const m = minutes % 60;
   return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, "0")}`;
 }
+
+/** Jours -> "3 jours", "1 mois", "5 mois" : un délai en clair. */
+export function formatDelai(jours: number): string {
+  if (jours < 30) return `${jours} jour${jours > 1 ? "s" : ""}`;
+  return `${Math.round(jours / 30)} mois`;
+}

@@ -1,10 +1,10 @@
 import { CalendarDays } from "lucide-react";
+import { Aujourdhui } from "@/components/Aujourdhui";
 import { NiveauCard } from "@/components/NiveauCard";
 import { ProgressBar } from "@/components/ProgressBar";
-import { allLessons, niveaux } from "@/content";
+import { niveaux } from "@/content";
 import { totalMinutes } from "@/lib/agenda";
 import { formatDuree } from "@/lib/dates";
-import { isDue } from "@/lib/revision";
 import { globalStats, niveauStats } from "@/lib/stats";
 import { useAllProgress, useNiveauTitres, useSessions } from "@/progress/store";
 import { version } from "../../package.json";
@@ -26,11 +26,6 @@ export function Dashboard({
   const global = globalStats(niveaux, progress);
   const temps = totalMinutes(sessions);
 
-  const aReviser = allLessons.filter((l) => {
-    const p = progress[l.id];
-    return p && isDue(p);
-  });
-
   return (
     <div className="mx-auto max-w-5xl px-8 py-10">
       <header className="mb-10">
@@ -50,6 +45,8 @@ export function Dashboard({
           Suivi de progression — formation batterie. Niveaux 7 à 23, trois
           volumes.
         </p>
+
+        <Aujourdhui onOpenLesson={onOpenLesson} />
 
         <div className="card mt-7 rounded-2xl p-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -79,29 +76,6 @@ export function Dashboard({
           <ProgressBar pct={global.pct} className="mt-5 h-2.5" />
         </div>
       </header>
-
-      {aReviser.length > 0 && (
-        <section className="mb-10">
-          <h2 className="mb-3 font-mono text-xs uppercase tracking-widest text-done">
-            À réviser ({aReviser.length})
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {aReviser.map((l) => (
-              <button
-                type="button"
-                key={l.id}
-                onClick={() => onOpenLesson(l.id)}
-                className="rounded-lg bg-done-soft px-3 py-2 text-left transition-[filter] hover:brightness-125"
-              >
-                <span className="font-mono text-sm text-ink">{l.id}</span>
-                <span className="ml-2 text-sm text-ink-muted">
-                  {progress[l.id]?.titre || l.titre}
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {niveaux.map((niveau) => (

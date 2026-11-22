@@ -1,4 +1,6 @@
 import { toISO } from "@/lib/dates";
+import { STATUTS } from "@/lib/meta";
+import type { StatutAcquis } from "@/lib/statut";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -6,8 +8,8 @@ interface Props {
   month0: number; // 0-11
   /** Minutes pratiquées par jour (clé = date ISO). */
   minutesByDay: Record<string, number>;
-  /** Jours d'échéance de révision (set de dates ISO). */
-  dueDays: Set<string>;
+  /** Statuts des leçons à réviser, par jour d'échéance (clé = date ISO). */
+  dueDays: Record<string, StatutAcquis[]>;
   today: string;
   selected: string | null;
   onSelect: (iso: string) => void;
@@ -51,7 +53,7 @@ export function Calendar({
             return <div key={`b${i}`} />;
           const iso = toISO(new Date(year, month0, day));
           const min = minutesByDay[iso] ?? 0;
-          const due = dueDays.has(iso);
+          const dues = dueDays[iso] ?? [];
           const isToday = iso === today;
           const isSel = iso === selected;
           const intensity = min > 0 ? Math.min(1, min / 90) * 0.7 + 0.25 : 0;
@@ -91,8 +93,18 @@ export function Calendar({
               >
                 {day}
               </span>
-              {due && (
-                <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-done" />
+              {dues.length > 0 && (
+                <span className="absolute right-1 top-1 flex gap-0.5">
+                  {dues.map((statut) => (
+                    <span
+                      key={statut}
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full",
+                        STATUTS[statut].dot,
+                      )}
+                    />
+                  ))}
+                </span>
               )}
             </button>
           );

@@ -20,9 +20,17 @@ import {
 } from "@/content/partitions";
 import type { Consignes, TempoCible } from "@/content/types";
 import { styleParDefaut } from "@/lib/accompagnement";
+import { formatDelai } from "@/lib/dates";
+import { STATUTS } from "@/lib/meta";
 import { useUrlPage } from "@/lib/partitions";
-import { daysUntilDue, isDue } from "@/lib/revision";
-import { rythmesAuTempo } from "@/lib/statut";
+import {
+  apresRevision,
+  daysUntilDue,
+  intervalForStep,
+  isDue,
+  type Resultat,
+} from "@/lib/revision";
+import { estAcquise, MAITRISE_ACQUISE, rythmesAcquis } from "@/lib/statut";
 import { cn } from "@/lib/utils";
 import { progressStore, useLessonProgress } from "@/progress/store";
 import type { LessonProgress, Rythme } from "@/progress/types";
@@ -111,7 +119,12 @@ export function LessonView({ lessonId, onDashboard, onNiveau }: Props) {
               {lesson.hasBT && <Music3 className="h-4 w-4" />}
             </span>
             {isDue(progress) && (
-              <span className="rounded-full bg-accent/15 px-3 py-1 font-mono text-xs uppercase tracking-wider text-accent">
+              <span
+                className={cn(
+                  "rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider",
+                  STATUTS[progress.statut].active,
+                )}
+              >
                 À réviser
               </span>
             )}
@@ -136,6 +149,8 @@ export function LessonView({ lessonId, onDashboard, onNiveau }: Props) {
       </header>
 
       <SessionBar lessonId={lessonId} tempoCible={consignes.tempoCible} />
+
+      <RevisionDuJour lessonId={lessonId} progress={progress} />
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)]">
         {/* Les rythmes : la zone de travail, seule à défiler */}
@@ -454,13 +469,76 @@ function StatutLecon({
   );
 }
 
+const RESULTATS: { resultat: Resultat; label: string }[] = [
+  { resultat: "ratee", label: "Ratée" },
+  { resultat: "difficile", label: "Difficile" },
+  { resultat: "reussie", label: "Réussie" },
+];
+
+/**
+ * Bandeau d'une leçon à réviser : une fois rejouée, on dit comment ça s'est
+ * passé, et chaque réponse annonce le délai de la prochaine révision.
+ */
+function RevisionDuJour({
+  lessonId,
+  progress,
+}: {
+  lessonId: string;
+  progress: LessonProgress;
+}) {
+  const { statut, revision } = progress;
+  if (!estAcquise(statut) || !revision || !isDue(progress)) return null;
+  const s = STATUTS[statut];
+
+  return (
+    <div className="card mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl px-5 py-4">
+      <div className="min-w-0 flex-1">
+        <span
+          className={cn(
+            "inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider",
+            s.active,
+          )}
+        >
+          <span className={cn("h-2 w-2 rounded-full", s.dot)} />
+          Révision · {s.label}
+        </span>
+        <p className="mt-2 text-sm text-ink-muted">
+          Rejoue la leçon, puis dis comment ça s'est passé.
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {RESULTATS.map(({ resultat, label }) => {
+          const suite = apresRevision(statut, revision, resultat);
+          return (
+            <button
+              key={resultat}
+              type="button"
+              onClick={() => progressStore.noterRevision(lessonId, resultat)}
+              className="rounded-lg bg-raised px-4 py-2 text-left transition-colors hover:bg-hover"
+            >
+              <span className="block text-sm font-semibold text-ink">
+                {label}
+              </span>
+              <span className="block whitespace-nowrap font-mono text-xs text-ink-muted">
+                retour dans {formatDelai(intervalForStep(statut, suite.step))}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /** Ce qu'il reste à faire pour atteindre le statut suivant. */
 function prochaineEtape(progress: LessonProgress, cible: TempoCible): string {
   const { rythmes, statut } = progress;
   const n = rythmes.length;
   if (n === 0) return "Ajoute les rythmes de la leçon";
-  if (statut === "maitrisee") return `Tous les rythmes à ${cible.max} BPM`;
+  const note = `notés ${MAITRISE_ACQUISE}/5 ou plus`;
+  if (statut === "maitrisee")
+    return `Tous les rythmes à ${cible.max} BPM, ${note}`;
   const palier = statut === "validee" ? cible.max : cible.min;
   const suivant = statut === "validee" ? "Maîtrisée" : "Validée";
-  return `${suivant} : ${rythmesAuTempo(rythmes, palier)}/${n} rythmes à ${palier} BPM`;
+  return `${suivant} : ${rythmesAcquis(rythmes, palier)}/${n} rythmes à ${palier} BPM, ${note}`;
 }

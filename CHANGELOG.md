@@ -5,6 +5,41 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.10.0 — 2026-11-22
+
+### Ajouté
+
+- Accueil : un bloc « Aujourd'hui » en haut de l'écran. Il liste les leçons
+  à réviser, la plus urgente d'abord (les plus en retard, puis les validées
+  avant les maîtrisées), et propose des leçons à travailler, chaque fois
+  avec la raison : la leçon en cours délaissée depuis le plus longtemps, et
+  une nouvelle leçon quand il y a moins de 3 leçons en cours. Une leçon
+  jouée aujourd'hui ou hier n'est pas proposée.
+- Alerte de révisions : sur toutes les pages sauf l'accueil, une pastille
+  en haut à droite indique le nombre de révisions à faire ; un clic ramène
+  à l'accueil, qui les liste. Elle se secoue brièvement toutes les
+  10 secondes.
+- Révision notée : sur une leçon à réviser, un bandeau demande comment ça
+  s'est passé. « Réussie » passe au délai suivant, « Difficile » refait le
+  même délai, « Ratée » ramène la leçon dans 3 jours. Chaque bouton annonce
+  le délai qu'il donne.
+
+### Modifié
+
+- Statut : le tempo ne suffit plus. Une leçon est « Validée » quand tous
+  ses rythmes atteignent le tempo minimal et sont notés au moins 4 (« Tenu
+  sur la durée ») ; « Maîtrisée » de même au tempo maximal. Les leçons dont
+  des rythmes sont notés en dessous de 4 repassent « En cours ».
+- Révisions : deux calendriers au lieu d'un. Une leçon validée, encore
+  fragile, revient à 3, 7, 14 puis 30 jours ; une leçon maîtrisée à 7 et
+  21 jours, puis 2, 4 et 8 mois. Le calendrier repart de son premier délai
+  à chaque passage à « Validée » ou « Maîtrisée ».
+- Une séance de pratique ne compte plus toute seule comme une révision :
+  c'est la note donnée qui fait avancer le calendrier.
+- Couleurs des révisions : vert pour une leçon validée, bleu pour une leçon
+  maîtrisée, à l'accueil, sur la leçon et dans le calendrier (un point par
+  couleur sur le jour).
+
 ## 1.9.0 — 2026-11-15
 
 ### Modifié
