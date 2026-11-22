@@ -360,6 +360,6 @@ const lessons: Lesson[] = [
 
 export const niveau21: Niveau = {
   numero: 21,
-  titre: "Thèmes, mesures impaires, marche, Tony Williams",
+  titre: "Thèmes syncopés, Ra d'ac · 7/8, 9/8, 11/8 · charleston au pied",
   lessons,
 };

@@ -406,6 +406,6 @@ const lessons: Lesson[] = [
 
 export const niveau12: Niveau = {
   numero: 12,
-  titre: "Thèmes frisé/roulé, funk-fusion et 4/4 jazz",
+  titre: "Changements de mesure · notes fantômes, funk-fusion · 4/4 jazz",
   lessons,
 };

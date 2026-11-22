@@ -374,6 +374,6 @@ const lessons: Lesson[] = [
 
 export const niveau23: Niveau = {
   numero: 23,
-  titre: "Le Train, valse jazz, Dave Weckl et hard bop",
+  titre: "Le Train · Dave Weckl · valse jazz et hard bop",
   lessons,
 };

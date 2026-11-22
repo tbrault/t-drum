@@ -322,6 +322,6 @@ const lessons: Lesson[] = [
 
 export const niveau15: Niveau = {
   numero: 15,
-  titre: "Valse jazz, Steve Gadd et frisé de caisse claire",
+  titre: "Séquences en roulé · Steve Gadd · valse jazz",
   lessons,
 };

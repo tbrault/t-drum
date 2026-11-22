@@ -297,6 +297,6 @@ const lessons: Lesson[] = [
 
 export const niveau22: Niveau = {
   numero: 22,
-  titre: "Latin-jazz, big band, Steve Gadd, breaks et frevo",
+  titre: "Latin-jazz, frevo · triples croches, Gadd · jazz moderne",
   lessons,
 };

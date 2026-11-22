@@ -341,6 +341,6 @@ const lessons: Lesson[] = [
 
 export const niveau07: Niveau = {
   numero: 7,
-  titre: "Binaires rock et funk, solos jazz, accents frisés",
+  titre: "Accents frisé/roulé · doubles croches · chabada",
   lessons,
 };

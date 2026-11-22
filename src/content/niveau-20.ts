@@ -300,6 +300,6 @@ const lessons: Lesson[] = [
 
 export const niveau20: Niveau = {
   numero: 20,
-  titre: "Afro-cubain (clave, cascara), sextolets, jazz",
+  titre: "Roulés mains ensemble · breaks en sextolets · afro-cubain",
   lessons,
 };

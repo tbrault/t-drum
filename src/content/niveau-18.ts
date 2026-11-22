@@ -296,6 +296,6 @@ const lessons: Lesson[] = [
 
 export const niveau18: Niveau = {
   numero: 18,
-  titre: "Débits frisé/roulé, rock 70s, jazz, bembé",
+  titre: "Changements de débit · rock 70s · jazz hors chabada, bembé",
   lessons,
 };

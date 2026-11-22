@@ -288,6 +288,6 @@ const lessons: Lesson[] = [
 
 export const niveau09: Niveau = {
   numero: 9,
-  titre: "Marches militaires, rythmes funk et valse jazz",
+  titre: "Marches militaires · charleston ouverte, funk · valse jazz",
   lessons,
 };

@@ -339,6 +339,6 @@ const lessons: Lesson[] = [
 
 export const niveau13: Niveau = {
   numero: 13,
-  titre: "Jazz big band, lecture syncopée, binaires pop/rock",
+  titre: "Lecture syncopée · crash et pop/rock · jazz big band",
   lessons,
 };

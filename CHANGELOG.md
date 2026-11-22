@@ -5,6 +5,17 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.13.0 — 2026-11-22
+
+### Modifié
+
+- Titres des 17 niveaux : chacun suit le même ordre, un volet par volume
+  de la méthode — la caisse claire, la batterie en binaire, puis le
+  ternaire (jazz, ou les musiques afro-cubaines et brésiliennes des
+  derniers niveaux) — avec ce que le niveau apporte de nouveau sur chacun.
+  Exemple : « Moulins et nuances · breaks mains-pieds · triolets jazz ».
+  Deux niveaux se comparent ainsi d'un coup d'œil.
+
 ## 1.12.0 — 2026-11-22
 
 ### Modifié

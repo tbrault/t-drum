@@ -496,6 +496,6 @@ const lessons: Lesson[] = [
 
 export const niveau11: Niveau = {
   numero: 11,
-  titre: "Breaks jazz, Solo 14, Binaires 24 à 27, thèmes",
+  titre: "6/4, 7/4, lecture ternaire · battements charleston · ride jazz",
   lessons,
 };

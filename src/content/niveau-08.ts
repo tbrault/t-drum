@@ -341,6 +341,6 @@ const lessons: Lesson[] = [
 
 export const niveau08: Niveau = {
   numero: 8,
-  titre: "Moulins, breaks mains-pieds et indépendance jazz",
+  titre: "Moulins et nuances · breaks mains-pieds · triolets jazz",
   lessons,
 };

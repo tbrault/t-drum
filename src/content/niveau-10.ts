@@ -277,6 +277,6 @@ const lessons: Lesson[] = [
 
 export const niveau10: Niveau = {
   numero: 10,
-  titre: "Thèmes roulés, shuffle-rock, jazz et Rigodon",
+  titre: "Thèmes frisé/roulé · shuffle-rock · breaks jazz",
   lessons,
 };

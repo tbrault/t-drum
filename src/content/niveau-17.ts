@@ -324,6 +324,6 @@ const lessons: Lesson[] = [
 
 export const niveau17: Niveau = {
   numero: 17,
-  titre: "Mesure 2/2, jazz binaire, Binaires 43 à 46",
+  titre: "Mesure 2/2 · grooves et 3/4 binaire · chabada binaire",
   lessons,
 };
