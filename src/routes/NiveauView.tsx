@@ -1,3 +1,4 @@
+import { AttendusNiveau } from "@/components/AttendusNiveau";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EditableTitle } from "@/components/EditableTitle";
 import { LessonRow } from "@/components/LessonRow";
@@ -78,6 +79,8 @@ export function NiveauView({ numero, onDashboard, onOpenLesson }: Props) {
         </div>
       </header>
       <ProgressBar stats={stats} className="mb-10 h-2.5" />
+
+      <AttendusNiveau niveau={niveau} />
 
       <div className="space-y-8">
         {VOLUMES.map((vol) => {

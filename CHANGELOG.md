@@ -5,6 +5,32 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.14.0 — 2026-11-26
+
+### Ajouté
+
+- Objectifs d'un niveau : sur la page du niveau, une ligne « Objectifs pour
+  valider le niveau » avec un compteur (« 3 sur 8 »). Elle est repliée, pour
+  laisser les leçons juste en dessous ; un clic l'ouvre. La liste reprend
+  le récapitulatif de la formation, chaque ligne se coche à la main et les
+  cases cochées sont gardées avec la progression.
+- Sous les lignes mesurables, l'app affiche ce qu'elle sait déjà, en vert
+  quand c'est atteint : le nombre de rythmes du niveau au tempo demandé,
+  les rythmes d'une page notés « Par cœur », le tempo et la note d'un
+  morceau (« Binaire 10 : 80 BPM, noté 4 sur 5 »), les leçons validées d'un
+  volume. Ces indications renseignent, elles ne cochent rien.
+- Seul le niveau 7 a ses objectifs pour l'instant (8 lignes) : ceux des
+  autres niveaux restent à recopier depuis leur récapitulatif.
+
+### Corrigé
+
+- Date du jour : l'app relit la date quand elle revient au premier plan (et
+  chaque minute). Restée ouverte depuis la veille, elle affichait encore
+  les révisions et les leçons proposées d'hier ; il fallait la fermer et
+  la rouvrir.
+- Calendrier : sa taille ne change plus selon le jour choisi. Un titre de
+  leçon long dans la colonne de droite le rétrécissait.
+
 ## 1.13.0 — 2026-11-22
 
 ### Modifié

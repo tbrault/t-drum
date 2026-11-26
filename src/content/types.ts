@@ -36,10 +36,49 @@ export interface Lesson {
   hasBT: boolean;
 }
 
+/**
+ * Ce que l'app sait mesurer d'un attendu, pour l'afficher sous sa ligne :
+ * - `tempo` : tous les rythmes saisis du niveau atteignent ce tempo ;
+ * - `par-coeur` : au moins `min` rythmes de ces pages sont notés « Par
+ *   cœur » à ce tempo ;
+ * - `morceau` : le morceau de cette page est noté « Par cœur » à ce tempo ;
+ * - `volume` : toutes les leçons de ce volume sont validées ou maîtrisées.
+ */
+export type MesureAttendu =
+  | { type: "tempo"; bpm: number }
+  | {
+      type: "par-coeur";
+      bpm: number;
+      min: number;
+      source: "volume-2" | "volume-3" | "volume-4";
+      pages: number[];
+    }
+  | {
+      type: "morceau";
+      nom: string;
+      bpm: number;
+      source: "volume-2" | "volume-3" | "volume-4";
+      page: number;
+    }
+  | { type: "volume"; volume: Volume };
+
+/**
+ * Un attendu du niveau : une chose à maîtriser pour le valider, recopiée du
+ * récapitulatif de la formation. L'utilisateur la coche lui-même.
+ */
+export interface Attendu {
+  /** Identifiant stable, gardé avec les cases cochées. */
+  id: string;
+  texte: string;
+  mesure?: MesureAttendu;
+}
+
 /** Un niveau (chapitre) de la formation, regroupant des leçons. */
 export interface Niveau {
   numero: number;
   titre?: string;
+  /** Ce qu'il faut maîtriser pour valider le niveau, quand on le connaît. */
+  attendus?: Attendu[];
   /** Niveau dont le contenu n'est pas encore transcrit. */
   placeholder?: boolean;
   lessons: Lesson[];

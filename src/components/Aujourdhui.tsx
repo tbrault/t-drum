@@ -3,6 +3,7 @@ import { allLessons, getLesson } from "@/content";
 import { STATUTS } from "@/lib/meta";
 import { revisionsDues } from "@/lib/revision";
 import { suggestions } from "@/lib/suggestion";
+import { useAujourdhui } from "@/lib/useAujourdhui";
 import { cn } from "@/lib/utils";
 import { useAllProgress, useSessions } from "@/progress/store";
 import { StatutBadge } from "./StatutControl";
@@ -27,8 +28,10 @@ export function Aujourdhui({
   const sessions = useSessions();
   const [toutVoir, setToutVoir] = useState(false);
 
-  const dues = revisionsDues(progress);
-  const aTravailler = suggestions(allLessons, progress, sessions);
+  const today = useAujourdhui();
+
+  const dues = revisionsDues(progress, today);
+  const aTravailler = suggestions(allLessons, progress, sessions, today);
   if (dues.length === 0 && aTravailler.length === 0) return null;
 
   const visibles = toutVoir ? dues : dues.slice(0, REVISIONS_VISIBLES);

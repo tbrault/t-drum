@@ -4,10 +4,11 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { Calendar } from "@/components/Calendar";
 import { allLessons, getLesson } from "@/content";
 import { minutesByDay, sessionsForDay } from "@/lib/agenda";
-import { formatDuree, formatLong, formatMonth, todayISO } from "@/lib/dates";
+import { formatDuree, formatLong, formatMonth } from "@/lib/dates";
 import { STATUTS } from "@/lib/meta";
 import { nextDueISO } from "@/lib/revision";
 import { estAcquise, type StatutAcquis } from "@/lib/statut";
+import { useAujourdhui } from "@/lib/useAujourdhui";
 import { cn } from "@/lib/utils";
 import { useAllProgress, useSessions } from "@/progress/store";
 
@@ -19,7 +20,7 @@ interface Props {
 export function CalendarView({ onDashboard, onOpenLesson }: Props) {
   const sessions = useSessions();
   const progress = useAllProgress();
-  const today = todayISO();
+  const today = useAujourdhui();
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
   const [month0, setMonth0] = useState(now.getMonth());
@@ -74,7 +75,7 @@ export function CalendarView({ onDashboard, onOpenLesson }: Props) {
         ]}
       />
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section>
           <div className="mb-5 flex items-center justify-between">
             <h1 className="font-display text-2xl font-extrabold text-ink">

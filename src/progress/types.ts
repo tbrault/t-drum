@@ -99,6 +99,8 @@ export interface ProgressFile {
   sessions: Session[];
   /** Titres de niveau personnalisés, par numéro de niveau. */
   niveauTitres?: Record<string, string>;
+  /** Attendus cochés de chaque niveau (identifiants), par numéro de niveau. */
+  attendus?: Record<string, string[]>;
 }
 
 /** Progression par défaut d'une leçon non encore travaillée. */

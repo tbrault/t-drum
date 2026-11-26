@@ -31,6 +31,7 @@ import {
   type Resultat,
 } from "@/lib/revision";
 import { estAcquise, MAITRISE_ACQUISE, rythmesAcquis } from "@/lib/statut";
+import { useAujourdhui } from "@/lib/useAujourdhui";
 import { cn } from "@/lib/utils";
 import { progressStore, useLessonProgress } from "@/progress/store";
 import type { LessonProgress, Rythme } from "@/progress/types";
@@ -73,6 +74,7 @@ export function LessonView({ lessonId, onDashboard, onNiveau }: Props) {
   } | null>(null);
   // Rythme dont le lecteur d'accompagnement est ouvert.
   const [accompagne, setAccompagne] = useState<string | null>(null);
+  const today = useAujourdhui();
   if (!lesson) return null;
   const pagesLecon = pagesDeLecon(lesson);
   const rythmeAccompagne = progress.rythmes.find((r) => r.id === accompagne);
@@ -118,7 +120,7 @@ export function LessonView({ lessonId, onDashboard, onNiveau }: Props) {
               {lesson.hasVideo && <Film className="h-4 w-4" />}
               {lesson.hasBT && <Music3 className="h-4 w-4" />}
             </span>
-            {isDue(progress) && (
+            {isDue(progress, today) && (
               <span
                 className={cn(
                   "rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider",
@@ -439,7 +441,7 @@ function StatutLecon({
   progress: LessonProgress;
   cible?: TempoCible;
 }) {
-  const jours = daysUntilDue(progress);
+  const jours = daysUntilDue(progress, useAujourdhui());
 
   return (
     <div className="flex flex-col items-end gap-2 text-right">
@@ -487,7 +489,8 @@ function RevisionDuJour({
   progress: LessonProgress;
 }) {
   const { statut, revision } = progress;
-  if (!estAcquise(statut) || !revision || !isDue(progress)) return null;
+  const today = useAujourdhui();
+  if (!estAcquise(statut) || !revision || !isDue(progress, today)) return null;
   const s = STATUTS[statut];
 
   return (

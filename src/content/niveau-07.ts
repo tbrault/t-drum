@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 7 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -339,8 +339,68 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "frappe",
+    texte:
+      "Tu as une frappe régulière, son égal dans les 2 mains, et le déplacement d'accents dans le débit triolets et doubles croches ne te pose pas problème.",
+  },
+  {
+    id: "frise-roule",
+    texte:
+      "Tu t'exerces régulièrement à développer ton frisé et ton roulé en démarrant très lentement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu joues juste en comptant à haute voix, et en gardant le tempo.",
+  },
+  {
+    id: "tempo-60",
+    texte:
+      "Tu sais jouer tous les exercices, marches, rythmes et solos à 60 à la noire au minimum.",
+    mesure: { type: "tempo", bpm: 60 },
+  },
+  {
+    id: "rythmes-27-29",
+    texte:
+      "Tu as mémorisé quelques rythmes des pages 27 ou 29 et tu sais les jouer au moins à 60 BPM.",
+    mesure: {
+      type: "par-coeur",
+      bpm: 60,
+      min: 2,
+      source: "volume-3",
+      pages: [27, 29],
+    },
+  },
+  {
+    id: "marche",
+    texte:
+      "Tu connais par cœur une marche par exemple, la marche n.3 p.20 du Volume 2 et tu sais la jouer à 60 BPM au minimum.",
+  },
+  {
+    id: "binaire-10",
+    texte:
+      "Tu connais par cœur un binaire, le Binaire 10 du Volume 3 p.23, et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 10",
+      bpm: 60,
+      source: "volume-3",
+      page: 23,
+    },
+  },
+  {
+    id: "independance",
+    texte:
+      "Tu as bien appréhendé l'indépendance des 4 membres en ternaire (Volume 4).",
+    mesure: { type: "volume", volume: 4 },
+  },
+];
+
 export const niveau07: Niveau = {
   numero: 7,
   titre: "Accents frisé/roulé · doubles croches · chabada",
+  attendus,
   lessons,
 };

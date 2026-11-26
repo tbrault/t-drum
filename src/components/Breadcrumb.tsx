@@ -1,6 +1,7 @@
 import { Bell, ChevronRight } from "lucide-react";
 import { Fragment } from "react";
 import { revisionsDues } from "@/lib/revision";
+import { useAujourdhui } from "@/lib/useAujourdhui";
 import { cn } from "@/lib/utils";
 import { useAllProgress } from "@/progress/store";
 
@@ -16,7 +17,7 @@ export interface Crumb {
  * (toutes sauf l'accueil) ; elle ramène à l'accueil, qui les liste.
  */
 export function Breadcrumb({ items }: { items: Crumb[] }) {
-  const nbRevisions = revisionsDues(useAllProgress()).length;
+  const nbRevisions = revisionsDues(useAllProgress(), useAujourdhui()).length;
   const versAccueil = items[0]?.onClick;
 
   return (

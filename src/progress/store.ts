@@ -52,6 +52,7 @@ class ProgressStore {
   private data: Record<string, LessonProgress> = {};
   private sessions: Session[] = [];
   private niveauTitres: Record<string, string> = {};
+  private attendus: Record<string, string[]> = {};
   /** Cache des progressions par défaut : référence stable pour useSyncExternalStore. */
   private defaults: Record<string, LessonProgress> = {};
   private listeners = new Set<() => void>();
@@ -76,6 +77,7 @@ class ProgressStore {
         }
         this.sessions = parsed.sessions ?? [];
         this.niveauTitres = parsed.niveauTitres ?? {};
+        this.attendus = parsed.attendus ?? {};
         // Remet chaque statut en accord avec les tempos et le temps passé.
         const ids = new Set([
           ...Object.keys(this.data),
@@ -344,6 +346,24 @@ class ProgressStore {
     return this.niveauTitres;
   }
 
+  /** Coche ou décoche un attendu d'un niveau. */
+  toggleAttendu(numero: number, id: string): void {
+    const coches = this.attendus[numero] ?? [];
+    this.attendus = {
+      ...this.attendus,
+      [numero]: coches.includes(id)
+        ? coches.filter((c) => c !== id)
+        : [...coches, id],
+    };
+    this.emit();
+    this.scheduleSave();
+  }
+
+  /** Snapshot stable des attendus cochés, par numéro de niveau. */
+  allAttendus(): Record<string, string[]> {
+    return this.attendus;
+  }
+
   /**
    * Change le statut. Chaque passage à « validée » ou « maîtrisée » ouvre le
    * calendrier de révision de ce statut à son premier délai. Le suivi est
@@ -420,6 +440,7 @@ class ProgressStore {
       lessons: this.data,
       sessions: this.sessions,
       niveauTitres: this.niveauTitres,
+      attendus: this.attendus,
     };
     const raw = JSON.stringify(file, null, 2);
     try {
@@ -461,6 +482,13 @@ export function useSessions(): Session[] {
 export function useNiveauTitres(): Record<string, string> {
   return useSyncExternalStore(progressStore.subscribe, () =>
     progressStore.allNiveauTitres(),
+  );
+}
+
+/** Attendus cochés de chaque niveau, réactifs. */
+export function useAttendus(): Record<string, string[]> {
+  return useSyncExternalStore(progressStore.subscribe, () =>
+    progressStore.allAttendus(),
   );
 }
 
