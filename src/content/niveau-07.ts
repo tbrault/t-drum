@@ -199,13 +199,13 @@ const lessons: Lesson[] = [
     hasVideo: true,
     hasBT: false,
     consignes: {
-      partitions: "Volume 4, page 16 — Solo 4.",
-      echauffement: "p.14 exercices n.3 et 6.",
+      partitions: "Volume 4, pages 14, 15.",
+      echauffement: "P.8 ex. 2 et 6 et p.12 ex. 2 et 6.",
       objectifs:
-        "Avec ce solo 4 nous mettons en application le travail de l'indépendance des 4 membres vu avec les pages 14 et 15.",
+        "Travail de l'indépendance des 4 membres. Nous allons jouer, en gardant le chabada d'une main, et la charleston sur les 2ème et 4ème temps, alternativement la caisse claire et la grosse caisse !",
       tempoCible: { min: 30, max: 60 },
       notes:
-        "Bien « penser » son chabada tout en faisant chanter la caisse claire et la grosse caisse.",
+        "Bien « penser » son chabada tout en faisant chanter la caisse claire et la grosse caisse !",
     },
   },
   {
@@ -235,10 +235,13 @@ const lessons: Lesson[] = [
     hasVideo: true,
     hasBT: true,
     consignes: {
-      partitions: "Volume 4, page 16 — Solo 4 (suite).",
+      // Les consignes de la formation répètent celles de la 7-17 (« pages 16 »,
+      // « ce solo 4 »), mais la vidéo fait travailler les quatre breaks du
+      // Solo 5, page 17 : on suit la vidéo.
+      partitions: "Volume 4, page 17 — Solo 5.",
       echauffement: "p.14 exercices n.3 et 6.",
       objectifs:
-        "Avec ce solo 4 nous mettons en application le travail de l'indépendance des 4 membres vu avec les pages 14 et 15.",
+        "Avec ce solo 5 nous mettons en application le travail de l'indépendance des 4 membres vu avec les pages 14 et 15.",
       tempoCible: { min: 30, max: 60 },
       notes:
         "Bien « penser » son chabada tout en faisant chanter la caisse claire et la grosse caisse.",

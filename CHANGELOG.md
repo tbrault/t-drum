@@ -5,6 +5,21 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.14.1 — 2026-11-26
+
+### Corrigé
+
+- Leçon 7-18 : elle affichait la partition du Solo 4 (page 16) alors
+  qu'elle fait travailler le Solo 5. Elle ouvre maintenant la page 17, et
+  son objectif parle du Solo 5. Les consignes de la formation répètent
+  celles de la 7-17 ; c'est la vidéo qui montre le Solo 5.
+- Leçon 7-16 : ses consignes étaient celles de la 7-17. Elles sont
+  recopiées de la bonne capture : pages 14 et 15 du volume 4, avec leur
+  échauffement et leur objectif (indépendance des 4 membres, caisse claire
+  et grosse caisse en alternance).
+- Les consignes des 16 autres leçons du niveau 7 ont été comparées à leurs
+  captures : elles sont identiques.
+
 ## 1.14.0 — 2026-11-26
 
 ### Ajouté
