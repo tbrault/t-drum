@@ -2,6 +2,7 @@
 //
 //   swiftc -O scripts/detecter-exercices.swift -o /tmp/detecter && /tmp/detecter
 //   (option : --apercu <dossier> <source> <page>… dessine les cadres trouvés)
+//   (option : --titres liste les titres lus, une étoile devant ceux d'un morceau)
 //
 // Lit   partitions/pages/<source>/<page>.jpg (voir partitions-en-images.swift)
 // Écrit src/content/partitions-zones.json : pour chaque page, la liste des
@@ -12,10 +13,11 @@
 // exercices côte à côte). Un morceau qui contient des lignes de portée est un
 // exercice ; le reste (titres, consignes) est ignoré.
 //
-// Un binaire ou un solo (morceau titré « BINAIRE 9 », « SOLO 4 ») est un seul
-// exercice, même sur plusieurs lignes : les titres de la page sont lus par la
-// reconnaissance de texte de macOS, et les lignes du morceau, jusqu'au titre
-// suivant, sont réunies en un cadre qui garde le titre. Les mesures de chaque
+// Un binaire, un solo, un thème ou une marche (morceau titré « BINAIRE 9 »,
+// « SOLO 4 », « THEME », « MARCHE ») est un seul exercice, même sur plusieurs
+// lignes : les titres de la page sont lus par la reconnaissance de texte de
+// macOS, et les lignes du morceau, jusqu'au titre suivant, sont réunies en un
+// cadre qui garde le titre. Les mesures de chaque
 // exercice sont comptées (barres de mesure), pour caler l'accompagnement sur
 // la longueur du morceau. Les cadres ne contiennent que des nombres et ces
 // titres, aucune partition.
@@ -52,7 +54,7 @@ struct Page {
 
 struct Cadre {
     var x0, y0, x1, y1: Int
-    /// Titre du morceau (« Binaire 9 », « Solo 4 »), pour un binaire ou un solo.
+    /// Titre du morceau (« Binaire 9 », « Solo 4 », « Thème A », « Marche »).
     var nom: String? = nil
     /// Nombre de mesures (barres de mesure comptées), si la portée est lisible.
     var mesures: Int? = nil
@@ -444,7 +446,10 @@ func titres(_ p: Page) -> [Titre] {
             }.count
             // Un sous-titre entre parenthèses (« (solo rythmique) ») n'ouvre
             // pas de nouvelle section.
-            guard hauteur <= 0.03, gauche >= 0.1, gauche <= 0.6, lettres >= 4, !texte.hasPrefix("(")
+            // « Fine », écrit au-dessus d'une portée, marque la fin d'un
+            // morceau à reprises : ce n'est pas un titre.
+            guard hauteur <= 0.03, gauche >= 0.1, gauche <= 0.6, lettres >= 4, !texte.hasPrefix("("),
+                texte.lowercased() != "fine"
             else { continue }
             let haut = 1 - (zone.minY + b.maxY * zone.height)
             let bas = 1 - (zone.minY + b.minY * zone.height)
@@ -455,10 +460,14 @@ func titres(_ p: Page) -> [Titre] {
     return res.sorted { $0.haut < $1.haut }
 }
 
-/// Vrai pour le titre d'un morceau joué d'un bout à l'autre : binaire ou solo.
+/// Vrai pour le titre d'un morceau joué d'un bout à l'autre : binaire, solo,
+/// thème ou marche (« THEME », « THEME A », « MARCHE »). Un libellé suivi de
+/// deux-points (« Thème : ») désigne une seule mesure d'exemple, pas un
+/// morceau ; « MARCHES EN ROULÉ » (au pluriel) coiffe plusieurs marches.
 func estMorceau(_ t: Titre) -> Bool {
-    t.texte.count <= 25
-        && t.texte.range(of: "^(binaire|solo)\\b", options: [.regularExpression, .caseInsensitive])
+    t.texte.count <= 25 && !t.texte.hasSuffix(":")
+        && t.texte.range(
+            of: "^(binaire|solo|th[eè]me|marche)\\b", options: [.regularExpression, .caseInsensitive])
             != nil
 }
 
@@ -467,12 +476,17 @@ func estMorceau(_ t: Titre) -> Bool {
 func nomMorceau(_ t: Titre) -> String {
     // Les guillemets du titre (« SOLO 16 "BLUE SKY" ») sont retirés.
     let mots = t.texte.replacingOccurrences(of: "\"", with: "").split(separator: " ").map { String($0) }
-    return mots.enumerated().map { i, m in
-        i > 0 && m.count <= 3 ? m.lowercased() : m.prefix(1).uppercased() + m.dropFirst().lowercased()
+    let nom = mots.enumerated().map { i, m in
+        // Une lettre seule (« THEME A ») ou un numéro (« MARCHE N.1 ») reste
+        // en majuscule.
+        i > 0 && m.count > 1 && m.count <= 3 && m.allSatisfy(\.isLetter)
+            ? m.lowercased() : m.prefix(1).uppercased() + m.dropFirst().lowercased()
     }.joined(separator: " ")
+    // Les capitales du titre imprimé n'ont pas d'accent.
+    return nom.hasPrefix("Theme") ? "Thème" + nom.dropFirst(5) : nom
 }
 
-/// Réunit en un seul cadre les lignes de chaque binaire ou solo : celles
+/// Réunit en un seul cadre les lignes de chaque morceau titré : celles
 /// placées entre son titre et le titre suivant (ou le bas de la page).
 /// `suite` : nom du morceau sur lequel finissait la page précédente ; il
 /// continue en haut de celle-ci jusqu'au premier titre. Renvoie aussi le
@@ -511,9 +525,12 @@ func fusionnerMorceaux(_ cadres: [Cadre], _ p: Page, suite: String?)
     var morceaux = 0
     for section in sections {
         let debut = section.debut * Double(p.h), fin = section.fin * Double(p.h)
+        // Une ligne appartient au morceau si elle finit sous son titre : la
+        // première ligne garde parfois dans son cadre le texte imprimé juste
+        // au-dessus, titre compris, et son milieu passe alors au-dessus.
         let dedans = res.indices.filter {
             let milieu = Double(res[$0].y0 + res[$0].y1) / 2
-            return milieu > debut && milieu < fin
+            return Double(res[$0].y1) > debut && milieu < fin
         }
         guard let premier = dedans.first else { continue }
         var union = res[premier]
@@ -593,6 +610,21 @@ if args.count >= 5 && args[1] == "--apercu" {
     exit(0)
 }
 
+if args.count >= 2 && args[1] == "--titres" {
+    // Liste des titres lus sur chaque page, pour choisir ceux qui ouvrent un
+    // morceau (voir `estMorceau`). Une étoile marque les titres retenus.
+    for source in sources {
+        let dossier = "partitions/pages/\(source)"
+        for f in ((try? FileManager.default.contentsOfDirectory(atPath: dossier)) ?? []).sorted() {
+            guard let n = numero(f), let page = Page(chemin: "\(dossier)/\(f)") else { continue }
+            for t in titres(page) {
+                print("\(source)\t\(n)\t\(estMorceau(t) ? "*" : " ")\t\(t.texte)")
+            }
+        }
+    }
+    exit(0)
+}
+
 var resultat: [String: Any] = [:]
 for source in sources {
     let dossier = "partitions/pages/\(source)"
@@ -631,7 +663,7 @@ for source in sources {
         "ratio": arrondi(ratio), "pages": pages, "noms": noms, "mesures": mesures, "plans": plans,
     ]
     print("\(source) : \(total) exercices sur \(pages.count) pages")
-    print("  binaires et solos réunis, pages : \(pagesMorceaux.map(String.init).joined(separator: " "))")
+    print("  morceaux réunis, pages : \(pagesMorceaux.map(String.init).joined(separator: " "))")
 }
 // JSON écrit à la main : nombres à 4 décimales, une page par ligne (le
 // sérialiseur de Foundation écrit 0.075999999999999998 au lieu de 0.076).

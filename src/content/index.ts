@@ -56,11 +56,40 @@ const VIDEO_OVERRIDES: Record<string, string> = {
   "7-5": "Chapitre 7/vol 2/Niveau7-5.mp4",
 };
 
+/**
+ * Leçons dont la vidéo est rangée à la racine du dossier de son chapitre,
+ * hors des dossiers de volume (c'est le rangement de la formation).
+ */
+const VIDEOS_HORS_VOLUME = new Set([
+  "13-12",
+  "18-10",
+  "19-13",
+  "19-14",
+  "20-5",
+  "20-7",
+  "20-9",
+  "20-11",
+  "20-16",
+  "21-5",
+  "21-7",
+  "21-11",
+  "22-2",
+  "22-14",
+  "22-15",
+  "22-16",
+  "23-1",
+  "23-9",
+  "23-17",
+  "23-20",
+]);
+
 /** Chemin de la vidéo d'une leçon, relatif au dossier `videos/`. */
 export function videoRelPath(lesson: Lesson): string {
+  const chapitre = `Chapitre ${lesson.niveau}`;
+  if (VIDEOS_HORS_VOLUME.has(lesson.id)) return `${chapitre}/${lesson.id}.mp4`;
   return (
     VIDEO_OVERRIDES[lesson.id] ??
-    `Chapitre ${lesson.niveau}/vol ${lesson.volume}/${lesson.id}.mp4`
+    `${chapitre}/vol ${lesson.volume}/${lesson.id}.mp4`
   );
 }
 

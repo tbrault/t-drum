@@ -17,7 +17,10 @@ interface ZonesSource {
   /** Hauteur / largeur des pages. */
   ratio: number;
   pages: Record<string, number[][]>;
-  /** Titre des morceaux (binaires, solos), aligné sur les cadres de la page. */
+  /**
+   * Titre des morceaux (binaires, solos, thèmes, marches), aligné sur les
+   * cadres de la page.
+   */
   noms: Record<string, (string | null)[]>;
   /** Nombre de mesures de chaque exercice, aligné sur les cadres de la page. */
   mesures: Record<string, (number | null)[]>;
@@ -50,7 +53,7 @@ export function zonesDePage({ source, page }: PagePartition): Zone[] {
 }
 
 /**
- * Titre de chaque exercice de la page (« Binaire 9 », « Solo 4 ») quand
+ * Titre de chaque exercice de la page (« Binaire 9 », « Thème A ») quand
  * c'est un morceau, `null` sinon. Aligné sur `zonesDePage`.
  */
 export function nomsDePage({ source, page }: PagePartition): (string | null)[] {

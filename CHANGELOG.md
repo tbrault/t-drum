@@ -5,6 +5,28 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.14.2 — 2026-11-28
+
+### Corrigé
+
+- Rythmes créés depuis une partition : les lignes placées sous un titre
+  « THEME » ou « MARCHE » ne font plus qu'un seul exercice, comme c'était
+  déjà le cas pour les binaires et les solos. Avant, chaque ligne devenait
+  un exercice à part (exemple : le thème de la page 180 et les marches des
+  pages 23 et 24, leçon 7-5). 112 pages sont redécoupées ; le rythme créé
+  porte le titre du morceau (« Thème », « Thème A », « Marche »). Les
+  rythmes déjà créés ne bougent pas.
+
+- Vidéos des niveaux 8 à 23 : elles s'affichaient « Vidéo absente ». L'app
+  ne les cherchait que dans le dossier `videos/` du projet, où seul le
+  niveau 7 avait été copié ; les autres niveaux sont restés dans le dossier
+  `videos` du Bureau. Le dossier du projet pointe maintenant vers eux par
+  des raccourcis (réglage du Mac, hors dépôt).
+- 20 leçons (13-12, 18-10, 19-13, 19-14, 20-5, 20-7, 20-9, 20-11, 20-16,
+  21-5, 21-7, 21-11, 22-2, 22-14, 22-15, 22-16, 23-1, 23-9, 23-17, 23-20)
+  ont leur vidéo rangée à côté des dossiers de volume, pas dedans : l'app
+  va maintenant la chercher au bon endroit.
+
 ## 1.14.1 — 2026-11-26
 
 ### Corrigé

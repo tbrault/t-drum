@@ -210,8 +210,8 @@ class ProgressStore {
   }
 
   /**
-   * Crée un rythme par exercice d'une page (un binaire ou un solo compte
-   * pour un seul exercice), rangés dans une nouvelle partie
+   * Crée un rythme par exercice d'une page (un morceau titré — binaire, solo, thème,
+   * marche — compte pour un seul exercice), rangés dans une nouvelle partie
    * « Page N ». Les exercices déjà associés à un rythme de la leçon sont
    * ignorés. Renvoie le nombre de rythmes créés.
    */
@@ -240,7 +240,7 @@ class ProgressStore {
     };
     const nouveaux: Rythme[] = libres.map(({ zone, numero, nom }) => ({
       id: newId(),
-      // Un binaire ou un solo garde son titre ; sinon, son rang sur la page.
+      // Un morceau titré garde son titre ; sinon, son rang sur la page.
       libelle: nom ?? `Exercice ${numero}`,
       maitrise: 0,
       partieId: partie.id,
