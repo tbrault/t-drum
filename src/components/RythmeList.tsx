@@ -33,11 +33,12 @@ import { useState } from "react";
 import type { TempoCible } from "@/content/types";
 import { MAITRISE_NIVEAUX, STATUTS } from "@/lib/meta";
 import { cn } from "@/lib/utils";
-import { progressStore } from "@/progress/store";
+import { progressStore, useGrooves } from "@/progress/store";
 import type { Partie, Rythme } from "@/progress/types";
 import { EditableTitle } from "./EditableTitle";
 import { ExercicePartition } from "./ExercicePartition";
 import { MaitriseStars } from "./MaitriseStars";
+import { PartitionGroove } from "./PartitionGroove";
 
 interface Props {
   lessonId: string;
@@ -49,6 +50,8 @@ interface Props {
   afficherPartitions: boolean;
   /** Ouvre la partition pour choisir l'exercice d'un rythme. */
   onChoisirPartition: (rythme: Rythme) => void;
+  /** Ouvre le créateur sur le rythme écrit d'un rythme. */
+  onOuvrirGroove: (grooveId: string) => void;
   /** Rythme dont l'accompagnement est ouvert. */
   accompagne?: string;
   /** Ouvre le lecteur d'accompagnement pour un rythme. */
@@ -99,6 +102,7 @@ export function RythmeList({
   tempoCible,
   afficherPartitions,
   onChoisirPartition,
+  onOuvrirGroove,
   accompagne,
   onAccompagner,
 }: Props) {
@@ -220,6 +224,7 @@ export function RythmeList({
                 }
                 afficherPartition={afficherPartitions}
                 onChoisirPartition={() => onChoisirPartition(item.rythme)}
+                onOuvrirGroove={onOuvrirGroove}
                 accompagne={item.id === accompagne}
                 onAccompagner={() => onAccompagner(item.rythme)}
               />
@@ -408,6 +413,7 @@ function RythmeRow({
   onCouper,
   afficherPartition,
   onChoisirPartition,
+  onOuvrirGroove,
   accompagne,
   onAccompagner,
 }: {
@@ -420,10 +426,13 @@ function RythmeRow({
   onCouper: () => void;
   afficherPartition: boolean;
   onChoisirPartition: () => void;
+  onOuvrirGroove: (grooveId: string) => void;
   accompagne: boolean;
   onAccompagner: () => void;
 }) {
   const { rythme, dansPartie, coupable } = item;
+  // Rythme écrit dans le créateur : sa partition est dessinée, pas découpée.
+  const groove = useGrooves().find((g) => g.id === rythme.grooveId);
   const update = (patch: Partial<Omit<Rythme, "id">>) =>
     progressStore.updateRythme(lessonId, rythme.id, patch);
   const bpm = rythme.bpm ?? 0;
@@ -587,6 +596,21 @@ function RythmeRow({
               partition={rythme.partition}
               onClick={onChoisirPartition}
             />
+          </div>
+        )}
+        {afficherPartition && !rythme.partition && groove && (
+          <div className="basis-full pl-8">
+            <button
+              type="button"
+              title="Modifier ce rythme dans le créateur"
+              onClick={() => onOuvrirGroove(groove.id)}
+              className="group/partition block w-full text-left"
+            >
+              <PartitionGroove
+                groove={groove}
+                className="transition-shadow group-hover/partition:shadow-[0_0_0_2px_var(--color-accent)]"
+              />
+            </button>
           </div>
         )}
       </div>

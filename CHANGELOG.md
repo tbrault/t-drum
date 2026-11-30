@@ -5,6 +5,41 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.16.0 — 2026-12-01
+
+### Ajouté
+
+- Créateur de rythmes : une nouvelle page, ouverte depuis l'accueil, pour
+  écrire ses propres rythmes. On pose les notes sur une grille (crash, ride,
+  charley, toms, caisse claire, grosse caisse, charley au pied) ; un clic pose
+  une note, les suivants la changent en accent, en note fantôme (caisse
+  claire) ou en charley ouverte, puis l'effacent.
+- La partition se dessine au-dessus de la grille, écrite comme dans la
+  méthode : cymbales en croix avec la hampe en haut, caisses et pieds avec la
+  hampe en bas.
+- Le rythme s'écoute en boucle avec de vrais sons de batterie, au tempo voulu ;
+  une note posée pendant l'écoute s'entend au tour suivant.
+- Réglages : mesure (2/4 à 12/8) et découpage (croches, doubles croches,
+  triolets, sextolets).
+- Seize styles pour ne pas partir d'une grille vide : rock, pop, hard rock,
+  metal à la double pédale, punk, disco, funk, hip-hop, reggae, shuffle, jazz,
+  blues en 12/8, ballade en 6/8, bossa nova, valse. On choisit la longueur du
+  morceau, en mesures ou en minutes : le créateur le compose en phrases de
+  huit mesures, le rythme puis un break, qu'on modifie ensuite à sa guise.
+- Morceaux longs : un rythme peut avoir jusqu'à 32 mesures écrites, et chacune
+  se joue autant de fois qu'on veut (jusqu'à 99). Quatre mesures écrites
+  suffisent pour un morceau de 2 minutes. La durée totale est affichée ; la
+  partition note « × 7 » au-dessus d'une mesure répétée, et pendant l'écoute
+  on voit quelle mesure joue et à quel tour elle en est.
+- On écrit une mesure à la fois : on la choisit dans la bande sous la
+  partition ou en cliquant dessus dans la partition. Chaque mesure peut être
+  dupliquée, vidée ou supprimée.
+- L'écoute part de la mesure choisie ; en choisir une autre pendant l'écoute
+  fait repartir la musique de là, pour réécouter le passage qu'on écrit.
+- Un rythme écrit se range dans une leçon : il y apparaît avec sa partition,
+  son tempo et sa maîtrise, comme les autres. Un clic sur sa partition rouvre
+  le créateur.
+
 ## 1.15.0 — 2026-11-30
 
 ### Ajouté

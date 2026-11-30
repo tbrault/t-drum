@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { progressStore, useProgressLoaded } from "@/progress/store";
 import { CalendarView } from "@/routes/CalendarView";
+import { CreateurView } from "@/routes/CreateurView";
 import { Dashboard } from "@/routes/Dashboard";
 import { LessonView } from "@/routes/LessonView";
 import { NiveauView } from "@/routes/NiveauView";
@@ -9,7 +10,8 @@ type View =
   | { name: "dashboard" }
   | { name: "niveau"; numero: number }
   | { name: "lesson"; id: string }
-  | { name: "calendar" };
+  | { name: "calendar" }
+  | { name: "createur"; grooveId?: string };
 
 function App() {
   const [view, setView] = useState<View>({ name: "dashboard" });
@@ -42,6 +44,14 @@ function App() {
           onOpenNiveau={(numero) => go({ name: "niveau", numero })}
           onOpenLesson={(id) => go({ name: "lesson", id })}
           onOpenCalendar={() => go({ name: "calendar" })}
+          onOpenCreateur={() => go({ name: "createur" })}
+        />
+      )}
+      {view.name === "createur" && (
+        <CreateurView
+          grooveId={view.grooveId}
+          onDashboard={() => go({ name: "dashboard" })}
+          onOpenLesson={(id) => go({ name: "lesson", id })}
         />
       )}
       {view.name === "calendar" && (
@@ -62,6 +72,7 @@ function App() {
           lessonId={view.id}
           onDashboard={() => go({ name: "dashboard" })}
           onNiveau={(numero) => go({ name: "niveau", numero })}
+          onOpenCreateur={(grooveId) => go({ name: "createur", grooveId })}
         />
       )}
     </main>

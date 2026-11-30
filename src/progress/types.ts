@@ -1,5 +1,6 @@
 import type { SourcePartition, Zone } from "@/content/partitions";
 import type { StyleAccompagnement } from "@/lib/accompagnement";
+import type { Groove } from "@/lib/groove";
 
 /** Exercice de la partition associé à un rythme : une zone d'une page. */
 export interface PartitionRythme {
@@ -29,6 +30,8 @@ export interface Rythme {
   partieId?: string;
   /** Exercice de la partition correspondant. */
   partition?: PartitionRythme;
+  /** Rythme écrit dans le créateur, dont on affiche la partition. */
+  grooveId?: string;
   /**
    * Accompagnement choisi pour jouer ce rythme en musique : style, et nombre
    * de mesures du morceau (`null` = en boucle) s'il a été corrigé à la main.
@@ -101,6 +104,8 @@ export interface ProgressFile {
   niveauTitres?: Record<string, string>;
   /** Attendus cochés de chaque niveau (identifiants), par numéro de niveau. */
   attendus?: Record<string, string[]>;
+  /** Rythmes écrits dans le créateur, du plus ancien au plus récent. */
+  grooves?: Groove[];
 }
 
 /** Progression par défaut d'une leçon non encore travaillée. */

@@ -40,6 +40,8 @@ interface Props {
   lessonId: string;
   onDashboard: () => void;
   onNiveau: (niveauNumero: number) => void;
+  /** Ouvre le créateur de rythmes sur un rythme écrit. */
+  onOpenCreateur: (grooveId: string) => void;
 }
 
 const FIELDS: { key: keyof Consignes; label: string }[] = [
@@ -57,7 +59,12 @@ const LABEL =
  * manipule en jouant, prennent la grande colonne ; la leçon elle-même (vidéo,
  * consignes) et les notes sont rangées sur le côté.
  */
-export function LessonView({ lessonId, onDashboard, onNiveau }: Props) {
+export function LessonView({
+  lessonId,
+  onDashboard,
+  onNiveau,
+  onOpenCreateur,
+}: Props) {
   const lesson = getLesson(lessonId);
   const progress = useLessonProgress(lessonId);
   const [consignesOuvertes, setConsignesOuvertes] = useState(true);
@@ -191,6 +198,7 @@ export function LessonView({ lessonId, onDashboard, onNiveau }: Props) {
             tempoCible={consignes.tempoCible}
             afficherPartitions={afficherPartitions}
             onChoisirPartition={choisirPartition}
+            onOuvrirGroove={onOpenCreateur}
             accompagne={accompagne ?? undefined}
             onAccompagner={(r) => setAccompagne(r.id)}
           />

@@ -8,6 +8,7 @@ import {
   type Zone,
 } from "@/content/partitions";
 import { todayISO } from "@/lib/dates";
+import type { Groove } from "@/lib/groove";
 import { apresRevision, type Resultat } from "@/lib/revision";
 import { estAcquise, statutAuto } from "@/lib/statut";
 import {
@@ -53,6 +54,7 @@ class ProgressStore {
   private sessions: Session[] = [];
   private niveauTitres: Record<string, string> = {};
   private attendus: Record<string, string[]> = {};
+  private grooves: Groove[] = [];
   /** Cache des progressions par défaut : référence stable pour useSyncExternalStore. */
   private defaults: Record<string, LessonProgress> = {};
   private listeners = new Set<() => void>();
@@ -78,6 +80,7 @@ class ProgressStore {
         this.sessions = parsed.sessions ?? [];
         this.niveauTitres = parsed.niveauTitres ?? {};
         this.attendus = parsed.attendus ?? {};
+        this.grooves = parsed.grooves ?? [];
         // Remet chaque statut en accord avec les tempos et le temps passé.
         const ids = new Set([
           ...Object.keys(this.data),
@@ -359,6 +362,54 @@ class ProgressStore {
     this.scheduleSave();
   }
 
+  /** Crée un rythme écrit (vide, ou copié d'un modèle) et rend son id. */
+  addGroove(modele?: Omit<Groove, "id">): string {
+    const groove: Groove = {
+      nom: "",
+      bpm: 90,
+      signature: "4/4",
+      decoupage: "doubles",
+      mesures: [{}],
+      ...modele,
+      id: newId(),
+    };
+    this.grooves = [...this.grooves, groove];
+    this.emit();
+    this.scheduleSave();
+    return groove.id;
+  }
+
+  updateGroove(id: string, patch: Partial<Omit<Groove, "id">>): void {
+    this.grooves = this.grooves.map((g) =>
+      g.id === id ? { ...g, ...patch } : g,
+    );
+    this.emit();
+    this.scheduleSave();
+  }
+
+  /** Supprime un rythme écrit ; les leçons gardent leur rythme, sans partition. */
+  removeGroove(id: string): void {
+    this.grooves = this.grooves.filter((g) => g.id !== id);
+    this.emit();
+    this.scheduleSave();
+  }
+
+  /** Range un rythme écrit dans une leçon : il y devient un rythme à travailler. */
+  rangerGroove(id: string, lessonId: string): void {
+    const groove = this.grooves.find((g) => g.id === id);
+    if (!groove) return;
+    const rythmeId = this.addRythme(lessonId);
+    this.updateRythme(lessonId, rythmeId, {
+      libelle: groove.nom,
+      grooveId: id,
+    });
+  }
+
+  /** Snapshot stable des rythmes écrits. */
+  allGrooves(): Groove[] {
+    return this.grooves;
+  }
+
   /** Snapshot stable des attendus cochés, par numéro de niveau. */
   allAttendus(): Record<string, string[]> {
     return this.attendus;
@@ -441,6 +492,7 @@ class ProgressStore {
       sessions: this.sessions,
       niveauTitres: this.niveauTitres,
       attendus: this.attendus,
+      grooves: this.grooves,
     };
     const raw = JSON.stringify(file, null, 2);
     try {
@@ -489,6 +541,13 @@ export function useNiveauTitres(): Record<string, string> {
 export function useAttendus(): Record<string, string[]> {
   return useSyncExternalStore(progressStore.subscribe, () =>
     progressStore.allAttendus(),
+  );
+}
+
+/** Rythmes écrits dans le créateur, réactifs. */
+export function useGrooves(): Groove[] {
+  return useSyncExternalStore(progressStore.subscribe, () =>
+    progressStore.allGrooves(),
   );
 }
 
