@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 18 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -294,8 +294,50 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "lecons",
+    texte: "Tu as noté toutes les leçons de ce niveau comme étant terminées.",
+    mesure: { type: "lecons" },
+  },
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "rigodon-3-4",
+    texte:
+      "Tu connais par cœur les marches RIGODON 3 et 4 du volume 2 page 172.",
+  },
+  {
+    id: "binaire-47",
+    texte: "Tu connais par cœur le Binaire 47 du Volume 3 à 80 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 47",
+      bpm: 80,
+      source: "volume-3",
+      pages: [117],
+    },
+  },
+];
+
 export const niveau18: Niveau = {
   numero: 18,
   titre: "Changements de débit · rock 70s · jazz hors chabada, bembé",
+  attendus,
   lessons,
 };

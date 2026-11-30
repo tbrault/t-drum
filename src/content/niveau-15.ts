@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 15 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -320,8 +320,63 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "marche-gadd",
+    texte: "Tu connais par cœur la marche de Steve Gadd du volume 2 page 93.",
+    mesure: {
+      type: "morceau",
+      nom: "Marche de Steve Gadd",
+      source: "volume-2",
+      pages: [93],
+    },
+  },
+  {
+    id: "binaire-37",
+    texte:
+      "Tu connais par cœur le Binaire 37 du Volume 3 ou au moins, la 1ère page et interprétée à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 37",
+      bpm: 60,
+      source: "volume-3",
+      pages: [88, 89],
+    },
+  },
+  {
+    id: "solo-17",
+    texte:
+      "Tu connais par cœur le solo 17 du volume 4 ou au moins une des 2 pages et jouée à 80 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo 17",
+      bpm: 80,
+      source: "volume-4",
+      pages: [74, 75],
+    },
+  },
+];
+
 export const niveau15: Niveau = {
   numero: 15,
   titre: "Séquences en roulé · Steve Gadd · valse jazz",
+  attendus,
   lessons,
 };

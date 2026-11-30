@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 16 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -305,8 +305,56 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "rigodon-1",
+    texte: "Tu connais par cœur la marche RIGODON 1 du volume 2 page 172.",
+  },
+  {
+    id: "binaire-42",
+    texte: "Tu connais par cœur le Binaire 42 du Volume 3 à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 42",
+      bpm: 60,
+      source: "volume-3",
+      pages: [105],
+    },
+  },
+  {
+    id: "solo-18",
+    texte:
+      "Tu connais par cœur le solo 18 du volume 4 ou au moins une des 2 pages et jouée à 80 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo 18",
+      bpm: 80,
+      source: "volume-4",
+      pages: [78, 79],
+    },
+  },
+];
+
 export const niveau16: Niveau = {
   numero: 16,
   titre: "Précision, 9/8 et 11/8 · sextolets, dôme · valse jazz",
+  attendus,
   lessons,
 };

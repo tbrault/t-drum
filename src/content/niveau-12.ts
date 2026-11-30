@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 12 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -404,8 +404,57 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "marche",
+    texte: "Tu connais par cœur la marche du volume 2 p.71.",
+  },
+  {
+    id: "binaire-30",
+    texte:
+      "Tu connais par cœur le Binaire 30 du Volume 3 p.71 et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 30",
+      bpm: 60,
+      source: "volume-3",
+      pages: [71],
+    },
+  },
+  {
+    id: "solo-15",
+    texte:
+      "Tu connais par cœur le solo 15, ou au moins l'une des 2 pages, du Volume 4 p.54 et 55 et interprété à 80 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo 15",
+      bpm: 80,
+      source: "volume-4",
+      pages: [54, 55],
+    },
+  },
+];
+
 export const niveau12: Niveau = {
   numero: 12,
   titre: "Changements de mesure · notes fantômes, funk-fusion · 4/4 jazz",
+  attendus,
   lessons,
 };

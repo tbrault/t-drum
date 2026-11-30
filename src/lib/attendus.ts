@@ -49,7 +49,10 @@ export function indication(
     }
 
     case "par-coeur": {
-      const pages = `des pages ${mesure.pages.join(" ou ")}`;
+      const pages =
+        mesure.pages.length > 1
+          ? `des pages ${mesure.pages.join(" ou ")}`
+          : `de la page ${mesure.pages[0]}`;
       const surLesPages = rythmes.filter(
         (r) =>
           r.partition?.source === mesure.source &&
@@ -67,12 +70,12 @@ export function indication(
     }
 
     case "morceau": {
-      // Le rythme le mieux noté de la page, s'il y en a plusieurs.
+      // Le rythme le mieux noté de ses pages, s'il y en a plusieurs.
       const [morceau] = rythmes
         .filter(
           (r) =>
             r.partition?.source === mesure.source &&
-            r.partition.page === mesure.page,
+            mesure.pages.includes(r.partition.page),
         )
         .sort((a, b) => b.maitrise - a.maitrise);
       if (!morceau)
@@ -84,7 +87,8 @@ export function indication(
       return {
         texte: `${mesure.nom} : ${tempo}, noté ${morceau.maitrise} sur 5`,
         atteint:
-          morceau.maitrise >= PAR_COEUR && (morceau.bpm ?? 0) >= mesure.bpm,
+          morceau.maitrise >= PAR_COEUR &&
+          (morceau.bpm ?? 0) >= (mesure.bpm ?? 0),
       };
     }
 
@@ -98,6 +102,16 @@ export function indication(
       return {
         texte: `Volume ${mesure.volume} : ${acquises} sur ${pluriel(duVolume.length, "leçon")} validées ou maîtrisées`,
         atteint: duVolume.length > 0 && acquises === duVolume.length,
+      };
+    }
+
+    case "lecons": {
+      const acquises = lecons.filter(
+        ({ p }) => p && estAcquise(p.statut),
+      ).length;
+      return {
+        texte: `${acquises} sur ${pluriel(lecons.length, "leçon")} validées ou maîtrisées`,
+        atteint: lecons.length > 0 && acquises === lecons.length,
       };
     }
   }

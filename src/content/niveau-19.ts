@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 19 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -269,8 +269,45 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "rigodon-5-6",
+    texte:
+      "Tu connais par cœur les marches RIGODON 5 et 6 du volume 2 page 173.",
+  },
+  {
+    id: "solo-cobham",
+    texte: "Tu connais par cœur le solo de Billy Cobham à 90 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo de Billy Cobham",
+      bpm: 90,
+      source: "annexes",
+      pages: [5],
+    },
+  },
+];
+
 export const niveau19: Niveau = {
   numero: 19,
   titre: "Moulin et quintolets · blues 12/8, shuffle · bembé",
+  attendus,
   lessons,
 };

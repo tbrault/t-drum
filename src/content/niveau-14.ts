@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 14 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -335,8 +335,46 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "rigodon-frise",
+    texte:
+      "Tu connais par cœur la marche du rigodon en frisé, ou au moins 2 lignes.",
+  },
+  {
+    id: "binaire-36",
+    texte:
+      "Tu connais par cœur le Binaire 36 du Volume 3 p.86 et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 36",
+      bpm: 60,
+      source: "volume-3",
+      pages: [86],
+    },
+  },
+];
+
 export const niveau14: Niveau = {
   numero: 14,
   titre: "Frisé de 4 et fla · moulin, 5 battements · big band",
+  attendus,
   lessons,
 };

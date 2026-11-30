@@ -5,6 +5,19 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.15.0 — 2026-11-30
+
+### Ajouté
+
+- Objectifs pour valider le niveau : les niveaux 8 à 21 ont maintenant les
+  leurs (98 objectifs), recopiés des captures « Recap » de la formation.
+  Seuls les niveaux 22 et 23 n'en ont pas : leur capture n'existe pas.
+- Indications automatiques sous les objectifs que l'app sait mesurer : les
+  binaires, les solos et deux marches à connaître par cœur (une seule page
+  suffit quand le morceau en occupe deux), le tempo de tous les rythmes
+  (niveau 8), et « toutes les leçons terminées » (niveaux 17, 18 et 21).
+  Les autres objectifs se cochent à la main.
+
 ## 1.14.2 — 2026-11-28
 
 ### Corrigé

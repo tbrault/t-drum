@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 8 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -339,8 +339,71 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "gestuelle",
+    texte:
+      "Tu as une belle gestuelle, mains à plat sur la caisse claire et les toms, amplitude du bras pour la cymbale, et bien coller la batte contre la peau de grosse caisse sans quitter la semelle de la pédale de grosse caisse.",
+  },
+  {
+    id: "frappe",
+    texte: "Tu as une frappe régulière, son égal dans les 2 mains.",
+  },
+  {
+    id: "frise-roule",
+    texte:
+      "Tu t'exerces régulièrement à développer la vitesse de ton frisé et de ton roulé en démarrant très lentement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu joues juste en comptant à haute voix, et en gardant le tempo.",
+  },
+  {
+    id: "tempo-60",
+    texte:
+      "Tu sais jouer tous les exercices, marches, rythmes et solos à 60 à la noire au minimum y compris le thème de solfège rythmique en 5/4 de la p.183 du Volume 2.",
+    mesure: { type: "tempo", bpm: 60 },
+  },
+  {
+    id: "coordination",
+    texte:
+      "Tu as maîtrisé la coordination mains/pieds des pages 32 et 34 et tu sais les jouer au moins à 60 BPM.",
+  },
+  {
+    id: "bolero",
+    texte:
+      "Tu connais par cœur la marche du Boléro de Ravel et tu sais la jouer à 72 BPM.",
+  },
+  {
+    id: "binaire-15",
+    texte:
+      "Tu connais par cœur le Binaire 15 du Volume 3 p.37, et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 15",
+      bpm: 60,
+      source: "volume-3",
+      pages: [37],
+    },
+  },
+  {
+    id: "solo-10",
+    texte:
+      "Tu connais par cœur le solo 10 du Volume 4 p.29 et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo 10",
+      bpm: 60,
+      source: "volume-4",
+      pages: [29],
+    },
+  },
+];
+
 export const niveau08: Niveau = {
   numero: 8,
   titre: "Moulins et nuances · breaks mains-pieds · triolets jazz",
+  attendus,
   lessons,
 };

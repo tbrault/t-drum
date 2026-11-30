@@ -390,7 +390,7 @@ const attendus: Attendu[] = [
       nom: "Binaire 10",
       bpm: 60,
       source: "volume-3",
-      page: 23,
+      pages: [23],
     },
   },
   {

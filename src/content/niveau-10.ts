@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 10 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -275,8 +275,58 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, en jouant, au moins à tempo lent.",
+  },
+  {
+    id: "rigodon",
+    texte:
+      "Tu connais par cœur la marche de référence du niveau, le rigodon, volume 2 p.53 et tu sais la jouer à 60 BPM minimum.",
+  },
+  {
+    id: "binaire-22",
+    texte:
+      "Tu connais par cœur le Binaire 22 du Volume 3 p.49 et interprété à 50 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 22",
+      bpm: 50,
+      source: "volume-3",
+      pages: [49],
+    },
+  },
+  {
+    id: "solo-13",
+    texte:
+      "Tu connais par cœur le solo 13 du Volume 4 p.39 et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo 13",
+      bpm: 60,
+      source: "volume-4",
+      pages: [39],
+    },
+  },
+];
+
 export const niveau10: Niveau = {
   numero: 10,
   titre: "Thèmes frisé/roulé · shuffle-rock · breaks jazz",
+  attendus,
   lessons,
 };

@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 9 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -286,8 +286,58 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "solfege",
+    texte: "Tu sais jouer, en solfège rythmique, les mesures 9/8 et 12/8.",
+  },
+  {
+    id: "marche",
+    texte:
+      "Tu connais par cœur une marche de référence en tambour, volume 2 p.43 et tu sais la jouer à 50 BPM minimum.",
+  },
+  {
+    id: "binaire-16",
+    texte:
+      "Tu connais par cœur le Binaire 16 du Volume 3 p.39 et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 16",
+      bpm: 60,
+      source: "volume-3",
+      pages: [39],
+    },
+  },
+  {
+    id: "solo-12",
+    texte:
+      "Tu connais par cœur le solo 12 du Volume 4 p.35 et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo 12",
+      bpm: 60,
+      source: "volume-4",
+      pages: [35],
+    },
+  },
+];
+
 export const niveau09: Niveau = {
   numero: 9,
   titre: "Marches militaires · charleston ouverte, funk · valse jazz",
+  attendus,
   lessons,
 };

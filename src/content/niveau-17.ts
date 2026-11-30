@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 17 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -322,8 +322,60 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "lecons",
+    texte: "Tu as noté toutes les leçons de ce niveau comme étant terminées.",
+    mesure: { type: "lecons" },
+  },
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "rigodon-2",
+    texte: "Tu connais par cœur la marche RIGODON 2 du volume 2 page 172.",
+  },
+  {
+    id: "binaire-43",
+    texte:
+      "Tu connais par cœur le Binaire 43 du Volume 3 à 60 BPM minimum, ou tout au moins une des deux pages.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 43",
+      bpm: 60,
+      source: "volume-3",
+      pages: [106, 107],
+    },
+  },
+  {
+    id: "solo-20",
+    texte: "Tu connais par cœur le solo 20 du volume 4.",
+    mesure: {
+      type: "morceau",
+      nom: "Solo 20",
+      source: "volume-4",
+      pages: [87],
+    },
+  },
+];
+
 export const niveau17: Niveau = {
   numero: 17,
   titre: "Mesure 2/2 · grooves et 3/4 binaire · chabada binaire",
+  attendus,
   lessons,
 };

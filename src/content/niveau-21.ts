@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 21 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -358,8 +358,53 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "lecons",
+    texte: "Tu as noté toutes les leçons de ce niveau comme étant terminées.",
+    mesure: { type: "lecons" },
+  },
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "binaire-55",
+    texte: "Tu connais par cœur le binaire 55 du volume 3 pages 140/141.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 55",
+      source: "volume-3",
+      pages: [140, 141],
+    },
+  },
+  {
+    id: "afro-ternaire",
+    texte:
+      "Tu connais par cœur l'interprétation Afro-Ternaire avec remplissage toms.",
+  },
+  {
+    id: "dianes-final",
+    texte: "Tu connais par cœur les 3 dianes et le final des Rigodon.",
+  },
+];
+
 export const niveau21: Niveau = {
   numero: 21,
   titre: "Thèmes syncopés, Ra d'ac · 7/8, 9/8, 11/8 · charleston au pied",
+  attendus,
   lessons,
 };

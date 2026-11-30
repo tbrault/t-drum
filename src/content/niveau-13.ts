@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 13 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -337,8 +337,56 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "marche-bresil",
+    texte: "Tu connais par cœur la marche dans le style Brésilien.",
+    mesure: {
+      type: "morceau",
+      nom: "Marche Brésil",
+      source: "annexes",
+      pages: [3],
+    },
+  },
+  {
+    id: "binaire-32",
+    texte:
+      "Tu connais par cœur le Binaire 32 du Volume 3 p.75 et interprété à 60 BPM minimum.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 32",
+      bpm: 60,
+      source: "volume-3",
+      pages: [75],
+    },
+  },
+  {
+    id: "valeur-de-notes",
+    texte:
+      "Tu joues, en valeur de notes, au moins 3 lignes, du Volume 4 p.63 et interprété à 80 BPM minimum.",
+  },
+];
+
 export const niveau13: Niveau = {
   numero: 13,
   titre: "Lecture syncopée · crash et pop/rock · jazz big band",
+  attendus,
   lessons,
 };

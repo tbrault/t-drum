@@ -1,3 +1,5 @@
+import type { SourcePartition } from "./partitions";
+
 /** Numéro de volume de la méthode auquel se rattache une leçon. */
 export type Volume = 2 | 3 | 4;
 
@@ -41,8 +43,10 @@ export interface Lesson {
  * - `tempo` : tous les rythmes saisis du niveau atteignent ce tempo ;
  * - `par-coeur` : au moins `min` rythmes de ces pages sont notés « Par
  *   cœur » à ce tempo ;
- * - `morceau` : le morceau de cette page est noté « Par cœur » à ce tempo ;
- * - `volume` : toutes les leçons de ce volume sont validées ou maîtrisées.
+ * - `morceau` : le morceau de ces pages (une seule suffit) est noté « Par
+ *   cœur », à ce tempo quand la formation en donne un ;
+ * - `volume` : toutes les leçons de ce volume sont validées ou maîtrisées ;
+ * - `lecons` : toutes les leçons du niveau sont validées ou maîtrisées.
  */
 export type MesureAttendu =
   | { type: "tempo"; bpm: number }
@@ -50,17 +54,18 @@ export type MesureAttendu =
       type: "par-coeur";
       bpm: number;
       min: number;
-      source: "volume-2" | "volume-3" | "volume-4";
+      source: SourcePartition;
       pages: number[];
     }
   | {
       type: "morceau";
       nom: string;
-      bpm: number;
-      source: "volume-2" | "volume-3" | "volume-4";
-      page: number;
+      bpm?: number;
+      source: SourcePartition;
+      pages: number[];
     }
-  | { type: "volume"; volume: Volume };
+  | { type: "volume"; volume: Volume }
+  | { type: "lecons" };
 
 /**
  * Un attendu du niveau : une chose à maîtriser pour le valider, recopiée du

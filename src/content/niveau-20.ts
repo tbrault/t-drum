@@ -1,4 +1,4 @@
-import type { Lesson, Niveau } from "./types";
+import type { Attendu, Lesson, Niveau } from "./types";
 
 /**
  * Niveau 20 — transcrit depuis les consignes de la formation (Académie Puchol).
@@ -298,8 +298,43 @@ const lessons: Lesson[] = [
   },
 ];
 
+/** Récapitulatif de fin de niveau de la formation (capture « Recap »). */
+const attendus: Attendu[] = [
+  {
+    id: "conseils",
+    texte: "Tu t'appliques, toujours, à bien suivre nos conseils.",
+  },
+  {
+    id: "placement",
+    texte: "Tu te places correctement derrière ton pad ou ta batterie.",
+  },
+  {
+    id: "dechiffrage",
+    texte: "Tu déchiffres lentement, et accélères progressivement.",
+  },
+  {
+    id: "compter",
+    texte: "Tu sais compter, à haute voix, au moins avec les tempo lents.",
+  },
+  {
+    id: "binaire-50",
+    texte: "Tu connais par cœur le binaire 50 du volume 3 page 129.",
+    mesure: {
+      type: "morceau",
+      nom: "Binaire 50",
+      source: "volume-3",
+      pages: [129],
+    },
+  },
+  {
+    id: "cascara",
+    texte: "Tu connais par cœur les 2 pages de 4/4 avec le rythme Cascara.",
+  },
+];
+
 export const niveau20: Niveau = {
   numero: 20,
   titre: "Roulés mains ensemble · breaks en sextolets · afro-cubain",
+  attendus,
   lessons,
 };
