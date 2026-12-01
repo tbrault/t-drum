@@ -2,7 +2,9 @@ import {
   closestCenter,
   DndContext,
   type DragEndEvent,
+  type DragStartEvent,
   KeyboardSensor,
+  MeasuringStrategy,
   type Modifier,
   PointerSensor,
   useSensor,
@@ -17,8 +19,6 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import {
-  ArrowDown,
-  ArrowUp,
   ChevronRight,
   GripVertical,
   Headphones,
@@ -68,8 +68,8 @@ type Item =
       id: string;
       partie: Partie;
       count: number;
-      rang: number;
-      total: number;
+      /** Vrai quand ses rythmes ne sont pas affichés sous elle. */
+      fermee: boolean;
     }
   | { kind: "pied"; id: string; partie: Partie; vide: boolean }
   | {
@@ -93,7 +93,9 @@ const ADD_BTN =
  * Liste éditable des rythmes d'une leçon (libellé + BPM + maîtrise), rangés
  * dans des parties repliables. Un rythme se déplace par glisser-déposer, y
  * compris d'une partie à l'autre : il appartient à la partie dont l'en-tête
- * est au-dessus de lui.
+ * est au-dessus de lui. Une partie se déplace de la même façon, par la
+ * poignée de son en-tête : le temps du geste, toutes les parties se replient
+ * et on range leurs en-têtes entre eux.
  */
 export function RythmeList({
   lessonId,
@@ -110,6 +112,8 @@ export function RythmeList({
   const [nouveau, setNouveau] = useState<string | null>(null);
   const ajouterRythme = (partieId?: string) =>
     setNouveau(progressStore.addRythme(lessonId, partieId));
+  // Vrai pendant qu'on déplace une partie : seules les en-têtes restent.
+  const [rangement, setRangement] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -133,17 +137,17 @@ export function RythmeList({
           coupable: true,
         }),
       ),
-    ...parties.flatMap((partie, rang): Item[] => {
+    ...parties.flatMap((partie): Item[] => {
       const siens = rythmes.filter((r) => r.partieId === partie.id);
+      const fermee = rangement || !!partie.repliee;
       const entete: Item = {
         kind: "entete",
         id: partie.id,
         partie,
         count: siens.length,
-        rang,
-        total: parties.length,
+        fermee,
       };
-      if (partie.repliee) return [entete];
+      if (fermee) return [entete];
       return [
         entete,
         ...siens.map(
@@ -165,8 +169,24 @@ export function RythmeList({
     }),
   ];
 
+  function onDragStart({ active }: DragStartEvent) {
+    setRangement(parties.some((p) => p.id === active.id));
+  }
+
   function onDragEnd({ active, over }: DragEndEvent) {
+    setRangement(false);
     if (!over || active.id === over.id) return;
+    // Une partie prend la place de celle sur laquelle on la lâche ; lâchée
+    // sur un rythme hors partie (tout en haut), elle passe en tête.
+    if (parties.some((p) => p.id === active.id)) {
+      const rang = parties.findIndex((p) => p.id === over.id);
+      progressStore.placerPartie(
+        lessonId,
+        String(active.id),
+        Math.max(0, rang),
+      );
+      return;
+    }
     const ids = items.map((item) => item.id);
     const from = ids.indexOf(String(active.id));
     const to = ids.indexOf(String(over.id));
@@ -187,7 +207,12 @@ export function RythmeList({
         sensors={sensors}
         collisionDetection={closestCenter}
         modifiers={[verticalOnly]}
+        // Les parties se replient au début du geste : les emplacements sont
+        // remesurés en continu.
+        measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
+        onDragStart={onDragStart}
         onDragEnd={onDragEnd}
+        onDragCancel={() => setRangement(false)}
       >
         <SortableContext items={items} strategy={verticalListSortingStrategy}>
           {items.map((item, i) => {
@@ -256,7 +281,7 @@ export function RythmeList({
   );
 }
 
-/** En-tête d'une carte de partie : repli, nom, ordre et suppression. */
+/** En-tête d'une carte de partie : poignée, repli, nom et suppression. */
 function PartieEntete({
   lessonId,
   item,
@@ -269,16 +294,21 @@ function PartieEntete({
   /** Vrai juste après la création : le nom est prêt à être saisi. */
   saisir: boolean;
 }) {
-  const { partie, count, rang, total } = item;
+  const { partie, count, fermee } = item;
   const update = (patch: Partial<Omit<Partie, "id">>) =>
     progressStore.updatePartie(lessonId, partie.id, patch);
   // Supprimer une partie emporte ses rythmes : un second clic confirme.
   const [confirmer, setConfirmer] = useState(false);
-  // Ne se saisit pas, mais se décale pour laisser passer un rythme.
-  const { setNodeRef, transform, transition } = useSortable({
-    id: item.id,
-    disabled: { draggable: true },
-  });
+  // Se saisit par sa poignée, et se décale pour laisser passer un rythme.
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: item.id });
 
   return (
     <div
@@ -286,10 +316,26 @@ function PartieEntete({
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
         "flex items-center gap-2 bg-raised px-3 py-2.5",
-        partie.repliee ? "rounded-xl" : "rounded-t-xl",
+        fermee ? "rounded-xl" : "rounded-t-xl",
         !premier && "mt-5",
+        isDragging && "relative z-10 outline-1 outline-accent/70",
       )}
     >
+      <button
+        type="button"
+        ref={setActivatorNodeRef}
+        aria-label="Déplacer cette partie"
+        title="Glisser pour déplacer la partie et ses rythmes"
+        className={cn(
+          ICON_BTN,
+          "w-6 touch-none hover:text-accent",
+          isDragging ? "cursor-grabbing text-accent" : "cursor-grab",
+        )}
+        {...attributes}
+        {...listeners}
+      >
+        <GripVertical className="h-4 w-4" />
+      </button>
       <button
         type="button"
         aria-label={partie.repliee ? "Déplier la partie" : "Replier la partie"}
@@ -318,28 +364,6 @@ function PartieEntete({
         {count} rythme{count > 1 ? "s" : ""}
       </span>
 
-      {rang > 0 && (
-        <button
-          type="button"
-          aria-label="Monter la partie"
-          title="Monter la partie"
-          onClick={() => progressStore.movePartie(lessonId, partie.id, -1)}
-          className={cn(ICON_BTN, "hover:text-accent")}
-        >
-          <ArrowUp className="h-4 w-4" />
-        </button>
-      )}
-      {rang < total - 1 && (
-        <button
-          type="button"
-          aria-label="Descendre la partie"
-          title="Descendre la partie"
-          onClick={() => progressStore.movePartie(lessonId, partie.id, 1)}
-          className={cn(ICON_BTN, "hover:text-accent")}
-        >
-          <ArrowDown className="h-4 w-4" />
-        </button>
-      )}
       {confirmer ? (
         <button
           type="button"

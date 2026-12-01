@@ -272,14 +272,14 @@ class ProgressStore {
     return partie.id;
   }
 
-  /** Monte (-1) ou descend (+1) une partie, avec tous ses rythmes. */
-  movePartie(lessonId: string, partieId: string, sens: -1 | 1): void {
+  /** Place une partie, avec tous ses rythmes, au rang voulu (0 = en tête). */
+  placerPartie(lessonId: string, partieId: string, rang: number): void {
     const { rythmes, parties = [] } = this.get(lessonId);
     const from = parties.findIndex((p) => p.id === partieId);
-    const to = from + sens;
-    if (from < 0 || to < 0 || to >= parties.length) return;
+    const to = Math.min(parties.length - 1, Math.max(0, rang));
+    if (from < 0 || from === to) return;
     const next = [...parties];
-    [next[from], next[to]] = [next[to], next[from]];
+    next.splice(to, 0, ...next.splice(from, 1));
     this.set(lessonId, { parties: next, rythmes: grouper(rythmes, next) });
   }
 

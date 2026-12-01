@@ -17,7 +17,9 @@
 // « SOLO 4 », « THEME », « MARCHE ») est un seul exercice, même sur plusieurs
 // lignes : les titres de la page sont lus par la reconnaissance de texte de
 // macOS, et les lignes du morceau, jusqu'au titre suivant, sont réunies en un
-// cadre qui garde le titre. Les mesures de chaque
+// cadre qui garde le titre. De même, un exercice numéroté (« 1 », « 2 »…
+// centré au-dessus de sa première ligne) réunit cette ligne et les suivantes,
+// jusqu'au numéro suivant. Les mesures de chaque
 // exercice sont comptées (barres de mesure), pour caler l'accompagnement sur
 // la longueur du morceau. Les cadres ne contiennent que des nombres et ces
 // titres, aucune partition.
@@ -486,6 +488,139 @@ func nomMorceau(_ t: Titre) -> String {
     return nom.hasPrefix("Theme") ? "Thème" + nom.dropFirst(5) : nom
 }
 
+/// Un seul cadre pour plusieurs lignes d'un même exercice.
+func reunir(_ lignes: [Cadre]) -> Cadre {
+    var union = lignes[0]
+    for l in lignes {
+        union.x0 = min(union.x0, l.x0)
+        union.y0 = min(union.y0, l.y0)
+        union.x1 = max(union.x1, l.x1)
+        union.y1 = max(union.y1, l.y1)
+    }
+    // L'exercice compte les mesures de toutes ses lignes. Une ligne
+    // illisible est estimée d'après la moyenne des autres, tant qu'au
+    // moins la moitié des lignes a pu être comptée.
+    let comptes = lignes.compactMap(\.mesures)
+    if !comptes.isEmpty && comptes.count * 2 >= lignes.count {
+        let moyenne = Double(comptes.reduce(0, +)) / Double(comptes.count)
+        union.mesures = Int((moyenne * Double(lignes.count)).rounded())
+    } else {
+        union.mesures = nil
+    }
+    // La structure n'est sûre que si chaque ligne a été lue.
+    let densites = lignes.compactMap(\.densite)
+    let charlestons = lignes.compactMap(\.charleston)
+    let complet = densites.count == lignes.count && charlestons.count == lignes.count
+    union.densite = complet ? densites.joined(separator: "|") : nil
+    union.charleston = complet ? charlestons.joined(separator: "|") : nil
+    return union
+}
+
+/// Numéro d'exercice centré au-dessus de la portée d'une ligne de pleine
+/// largeur (« 1 », « 2 »…) : renvoie son abscisse, ou `nil` s'il n'y en a pas.
+/// Le numéro est un signe isolé : sur toute sa hauteur, rien d'autre n'est
+/// imprimé à sa gauche ni à sa droite, alors qu'un accent ou le « 3 » d'un
+/// triolet, plus petits, ont des voisins sur leur rangée. `plancher` : bas de
+/// la ligne du dessus, sous lequel on cherche (une hampe qui en dépasse ne
+/// doit pas passer pour un chiffre). La reconnaissance de texte, elle, manque
+/// un chiffre isolé une fois sur deux.
+func numeroCentre(_ p: Page, _ c: Cadre, plancher: Int) -> Int? {
+    let W = Double(p.w), H = Double(p.h)
+    guard Double(c.x1 - c.x0) >= 0.6 * W else { return nil }
+    // Haut de la portée : première rangée traversée par un long trait.
+    var hautPortee = -1
+    for y in c.y0...c.y1 {
+        var suite = 0, meilleure = 0
+        for x in c.x0...c.x1 {
+            if p.encre(x, y) { suite += 1; meilleure = max(meilleure, suite) } else { suite = 0 }
+        }
+        if Double(meilleure) >= 0.25 * W { hautPortee = y; break }
+    }
+    guard hautPortee >= 0 else { return nil }
+
+    let milieu = (c.x0 + c.x1) / 2
+    let centre = Int(0.03 * W), large = Int(0.11 * W)
+    /// Étendue de l'encre d'une rangée entre deux abscisses.
+    func encre(_ y: Int, _ debut: Int, _ fin: Int) -> (gauche: Int, droite: Int)? {
+        var gauche = -1, droite = -1
+        for x in max(0, debut)...min(p.w - 1, fin) where p.encre(x, y) {
+            if gauche < 0 { gauche = x }
+            droite = x
+        }
+        return gauche < 0 ? nil : (gauche, droite)
+    }
+    // Un chiffre fait environ 1,2 % de la page de haut et au moins 0,4 % de
+    // large ; un accent ou un chiffre de triolet ne fait que 0,7 % de haut,
+    // une hampe n'a pas de largeur.
+    let hauteurMin = Int(0.0095 * H), largeurMin = Int(0.004 * W)
+    let debut = max(plancher + 1, hautPortee - Int(0.075 * H)), fin = hautPortee - Int(0.008 * H)
+    guard debut < fin else { return nil }
+    var suite = 0, gauche = Int.max, droite = -1
+    for y in debut..<fin {
+        if let e = encre(y, milieu - centre, milieu + centre),
+            encre(y, milieu - large, milieu - centre - 1) == nil,
+            encre(y, milieu + centre + 1, milieu + large) == nil
+        {
+            suite += 1
+            gauche = min(gauche, e.gauche)
+            droite = max(droite, e.droite)
+            if suite >= hauteurMin && droite - gauche >= largeurMin { return (gauche + droite) / 2 }
+        } else {
+            suite = 0
+            gauche = Int.max
+            droite = -1
+        }
+    }
+    return nil
+}
+
+/// Réunit les lignes d'un exercice numéroté : la ligne qui porte le numéro
+/// et celles qui la suivent sans numéro, jusqu'au numéro, au morceau ou au
+/// titre suivant. Seules les lignes de pleine largeur sont concernées : deux
+/// exercices côte à côte restent chacun le sien. Les numéros d'une page sont
+/// imprimés l'un sous l'autre : un signe isolé qui n'est aligné avec aucun
+/// autre (un accent, une lettre de repère) n'en est pas un.
+func fusionnerNumeros(_ cadres: [Cadre], _ p: Page, _ liste: [Titre]) -> [Cadre] {
+    let W = Double(p.w), H = Double(p.h)
+    var plancher = 0
+    let trouves: [Int?] = cadres.map { c in
+        defer { plancher = max(plancher, c.y1) }
+        return c.nom == nil ? numeroCentre(p, c, plancher: min(plancher, c.y0)) : nil
+    }
+    let numerote = trouves.enumerated().map { i, x -> Bool in
+        guard let x else { return false }
+        return trouves.enumerated().contains { j, autre in
+            guard j != i, let autre else { return false }
+            return Double(abs(autre - x)) <= 0.012 * W
+        }
+    }
+
+    var res: [Cadre] = []
+    // Lignes de l'exercice numéroté en cours (le dernier de `res`).
+    var lignes: [Cadre] = []
+    for (i, c) in cadres.enumerated() {
+        if numerote[i] {
+            res.append(c)
+            lignes = [c]
+            continue
+        }
+        if let precedente = lignes.last, c.nom == nil, Double(c.x1 - c.x0) >= 0.6 * W {
+            let titreEntre = liste.contains {
+                let y = ($0.haut + $0.bas) / 2 * H
+                return y > Double(precedente.y0 + precedente.y1) / 2 && y < Double(c.y0 + c.y1) / 2
+            }
+            if !titreEntre {
+                lignes.append(c)
+                res[res.count - 1] = reunir(lignes)
+                continue
+            }
+        }
+        res.append(c)
+        lignes = []
+    }
+    return res
+}
+
 /// Réunit en un seul cadre les lignes de chaque morceau titré : celles
 /// placées entre son titre et le titre suivant (ou le bas de la page).
 /// `suite` : nom du morceau sur lequel finissait la page précédente ; il
@@ -533,36 +668,14 @@ func fusionnerMorceaux(_ cadres: [Cadre], _ p: Page, suite: String?)
             return Double(res[$0].y1) > debut && milieu < fin
         }
         guard let premier = dedans.first else { continue }
-        var union = res[premier]
-        for i in dedans {
-            union.x0 = min(union.x0, res[i].x0)
-            union.y0 = min(union.y0, res[i].y0)
-            union.x1 = max(union.x1, res[i].x1)
-            union.y1 = max(union.y1, res[i].y1)
-        }
+        var union = reunir(dedans.map { res[$0] })
         union.nom = section.nom
-        // Un morceau compte les mesures de toutes ses lignes. Une ligne
-        // illisible est estimée d'après la moyenne des autres, tant qu'au
-        // moins la moitié des lignes a pu être comptée.
-        let comptes = dedans.compactMap { res[$0].mesures }
-        if !comptes.isEmpty && comptes.count * 2 >= dedans.count {
-            let moyenne = Double(comptes.reduce(0, +)) / Double(comptes.count)
-            union.mesures = Int((moyenne * Double(dedans.count)).rounded())
-        } else {
-            union.mesures = nil
-        }
-        // La structure n'est sûre que si chaque ligne a été lue.
-        let densites = dedans.compactMap { res[$0].densite }
-        let charlestons = dedans.compactMap { res[$0].charleston }
-        let complet = densites.count == dedans.count && charlestons.count == dedans.count
-        union.densite = complet ? densites.joined(separator: "|") : nil
-        union.charleston = complet ? charlestons.joined(separator: "|") : nil
         res = res.enumerated().compactMap { i, c in
             i == premier ? union : (dedans.contains(i) ? nil : c)
         }
         morceaux += 1
     }
-    return (res, morceaux, suiteSuivante)
+    return (fusionnerNumeros(res, p, liste), morceaux, suiteSuivante)
 }
 
 func numero(_ fichier: String) -> Int? { Int(fichier.replacingOccurrences(of: ".jpg", with: "")) }

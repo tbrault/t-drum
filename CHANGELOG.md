@@ -5,6 +5,24 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.17.0 — 2026-12-01
+
+### Ajouté
+
+- Les parties d'une leçon se déplacent par glisser-déposer, avec la poignée à
+  gauche de leur titre. Le temps du geste, toutes les parties se replient : on
+  range les titres entre eux, puis chaque partie se rouvre avec ses rythmes.
+  Les flèches « monter » et « descendre » disparaissent.
+
+### Corrigé
+
+- Création des rythmes depuis la partition : un exercice numéroté (« 1 »,
+  « 2 », « 3 » centré au-dessus de sa première ligne) prend maintenant toutes
+  ses lignes, au lieu d'un rythme par ligne. Dix pages sont concernées :
+  volume 2, pages 10, 11, 20, 26, 28 et 31 ; volume 4, pages 103, 105, 107 et
+  109. Les rythmes déjà créés gardent leur ancien découpage : il faut
+  supprimer leur partie et recréer les rythmes depuis la page.
+
 ## 1.16.0 — 2026-12-01
 
 ### Ajouté
