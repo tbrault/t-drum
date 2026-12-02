@@ -5,6 +5,15 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.17.1 — 2026-12-02
+
+### Corrigé
+
+- Créateur de rythmes : au-dessus de 100, le dernier chiffre du tempo était
+  caché par les petites flèches du champ. Elles sont retirées (les boutons
+  − et + font le même travail), y compris sur le nombre de répétitions. Le
+  champ de longueur d'un nouveau morceau est élargi.
+
 ## 1.17.0 — 2026-12-01
 
 ### Ajouté

@@ -51,6 +51,9 @@ function formatDuree(secondes: number) {
 const LABEL = "font-mono text-xs uppercase tracking-wider text-ink-faint";
 const CHAMP =
   "well rounded-md border border-transparent px-2.5 py-1.5 text-sm text-ink focus:border-accent/60 focus:outline-none";
+/** Champ nombre sans flèches : elles mangent la place du dernier chiffre. */
+const SANS_FLECHES =
+  "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 const BOUTON =
   "inline-flex items-center gap-2 rounded-lg bg-raised px-3 py-2 font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:bg-line hover:text-accent";
 const PETIT_BOUTON =
@@ -236,7 +239,7 @@ function Nouveau({ onOuvrir }: { onOuvrir: (id: string) => void }) {
                 if (Number.isFinite(n) && n > 0) setLongueur(n);
               }}
               aria-label="Longueur du morceau"
-              className={cn(CHAMP, "w-16 text-center font-mono tabular-nums")}
+              className={cn(CHAMP, "w-20 text-center font-mono tabular-nums")}
             />
             <select
               aria-label="Unité de la longueur"
@@ -430,6 +433,7 @@ function Editeur({
             aria-label="Tempo"
             className={cn(
               CHAMP,
+              SANS_FLECHES,
               "w-16 text-center font-mono text-base tabular-nums",
             )}
           />
@@ -553,7 +557,11 @@ function Editeur({
               value={fois[rang]}
               onChange={(e) => repeter(e.target.valueAsNumber)}
               aria-label="Nombre de fois où la mesure est jouée"
-              className={cn(CHAMP, "w-14 text-center font-mono tabular-nums")}
+              className={cn(
+                CHAMP,
+                SANS_FLECHES,
+                "w-14 text-center font-mono tabular-nums",
+              )}
             />
             <button
               type="button"
