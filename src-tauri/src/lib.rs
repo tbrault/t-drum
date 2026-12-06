@@ -65,6 +65,29 @@ fn save_progress(app: tauri::AppHandle, contents: String) -> Result<(), String> 
     Ok(())
 }
 
+/// Enregistre une partition en PDF dans le dossier Téléchargements, sans
+/// écraser un fichier du même nom. Renvoie le chemin du fichier écrit.
+#[tauri::command]
+fn save_pdf(app: tauri::AppHandle, nom: String, contenu: Vec<u8>) -> Result<String, String> {
+    let dir = app.path().download_dir().map_err(|e| e.to_string())?;
+    let propre: String = nom
+        .chars()
+        .map(|c| if c == '/' || c == ':' || c.is_control() { '-' } else { c })
+        .collect();
+    let base = match propre.trim() {
+        "" => "Partition",
+        autre => autre,
+    };
+    let mut fichier = dir.join(format!("{base}.pdf"));
+    let mut n = 2;
+    while fichier.exists() {
+        fichier = dir.join(format!("{base} ({n}).pdf"));
+        n += 1;
+    }
+    fs::write(&fichier, contenu).map_err(|e| e.to_string())?;
+    Ok(fichier.to_string_lossy().to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -74,7 +97,8 @@ pub fn run() {
             save_progress,
             videos_dir,
             partitions_dir,
-            file_exists
+            file_exists,
+            save_pdf
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

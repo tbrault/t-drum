@@ -5,6 +5,17 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.18.0 — 2026-12-06
+
+### Ajouté
+
+- Créateur de rythmes : export de la partition en PDF (bouton « PDF »). Le
+  fichier va dans Téléchargements, avec le titre, le tempo, six lignes de
+  portée par page et le numéro de page.
+- Créateur de rythmes : parties du morceau (« Intro », « Couplet »,
+  « Refrain »…). Le nom se saisit sur la mesure où la partie commence et
+  s'affiche au-dessus de la portée, dans l'app comme dans le PDF.
+
 ## 1.17.1 — 2026-12-02
 
 ### Corrigé

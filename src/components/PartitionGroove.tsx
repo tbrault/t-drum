@@ -8,6 +8,7 @@ import {
   type Groove,
   type Instrument,
   type Mesure,
+  sectionDe,
 } from "@/lib/groove";
 import { cn } from "@/lib/utils";
 
@@ -379,13 +380,18 @@ function voix(
 }
 
 interface Props {
-  groove: Pick<Groove, "signature" | "decoupage" | "mesures" | "fois">;
+  groove: Pick<
+    Groove,
+    "signature" | "decoupage" | "mesures" | "fois" | "sections"
+  >;
   /** Mesure mise en avant (celle qu'on est en train d'écrire). */
   choisie?: number;
   /** Rend les mesures cliquables : reçoit le rang de la mesure cliquée. */
   onChoisir?: (mesure: number) => void;
   /** Classes de la feuille blanche qui porte la partition. */
   className?: string;
+  /** Faux pour une tranche du morceau : pas de double barre à la fin. */
+  finale?: boolean;
 }
 
 export function PartitionGroove({
@@ -393,6 +399,7 @@ export function PartitionGroove({
   choisie,
   onChoisir,
   className,
+  finale = true,
 }: Props) {
   const c = cadreDe(groove);
   const parLigne = c.pas > 16 ? 1 : c.pas > 8 ? 2 : 4;
@@ -445,7 +452,7 @@ export function PartitionGroove({
       const numero = ligne * parLigne + i;
       const x0 = debut + i * largeurMesure;
       const xDe = (p: number) => x0 + ENTREE + p * pas;
-      const derniere = numero === groove.mesures.length - 1;
+      const derniere = finale && numero === groove.mesures.length - 1;
       const xBarre = x0 + largeurMesure;
       // Fond de la mesure : teinté pour celle qu'on écrit, cliquable pour
       // en choisir une autre.
@@ -470,6 +477,24 @@ export function PartitionGroove({
       dessin.push(
         trait(`b${numero}`, xBarre, y0, xBarre, y0 + 40, derniere ? 3 : 1.2),
       );
+      const section = sectionDe(groove, numero);
+      if (section) {
+        dessin.push(
+          <text
+            key={`s${numero}`}
+            x={x0 + 4}
+            y={y0 - 64}
+            fontSize={17}
+            fontStyle="italic"
+            fontWeight={700}
+            fontFamily="Georgia, 'Times New Roman', serif"
+            fill={ENCRE}
+            pointerEvents="none"
+          >
+            {section}
+          </text>,
+        );
+      }
       const fois = foisDe(groove, numero);
       if (fois > 1) {
         dessin.push(

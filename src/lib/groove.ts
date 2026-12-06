@@ -41,6 +41,11 @@ export interface Groove {
   mesures: Mesure[];
   /** Nombre de fois où chaque mesure se joue d'affilée (absent = une fois). */
   fois?: number[];
+  /**
+   * Nom de la partie du morceau qui commence à chaque mesure (« Intro »,
+   * « Refrain »…) ; vide ou absent quand la mesure ne commence rien.
+   */
+  sections?: string[];
 }
 
 export const SIGNATURES: Signature[] = [
@@ -108,6 +113,10 @@ export const cadreDe = (g: Pick<Groove, "signature" | "decoupage">) =>
 /** Nombre de fois où une mesure se joue d'affilée. */
 export const foisDe = (g: Pick<Groove, "fois">, mesure: number) =>
   g.fois?.[mesure] ?? 1;
+
+/** Nom de la partie qui commence à cette mesure (vide s'il n'y en a pas). */
+export const sectionDe = (g: Pick<Groove, "sections">, mesure: number) =>
+  g.sections?.[mesure] ?? "";
 
 /** Nombre de mesures jouées, répétitions comprises. */
 export const mesuresJouees = (g: Pick<Groove, "mesures" | "fois">) =>

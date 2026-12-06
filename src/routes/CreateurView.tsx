@@ -1,4 +1,13 @@
-import { Copy, Eraser, Minus, Play, Plus, Square, Trash2 } from "lucide-react";
+import {
+  Copy,
+  Eraser,
+  FileDown,
+  Minus,
+  Play,
+  Plus,
+  Square,
+  Trash2,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { GrilleGroove } from "@/components/GrilleGroove";
@@ -23,6 +32,7 @@ import {
   recadrer,
   SIGNATURES,
   type Signature,
+  sectionDe,
   uniteTempo,
 } from "@/lib/groove";
 import { cn } from "@/lib/utils";
@@ -295,11 +305,24 @@ function Editeur({
 }) {
   const c = cadreDe(groove);
   const [aSupprimer, setASupprimer] = useState(false);
+  // Suivi de l'export PDF : en cours, puis nom du fichier écrit ou erreur.
+  const [exportPdf, setExportPdf] = useState<string | null>(null);
+  async function exporter() {
+    setExportPdf("Export en cours…");
+    try {
+      const { exporterPdf } = await import("@/lib/pdf");
+      const fichier = await exporterPdf(groove);
+      setExportPdf(`« ${fichier} » est dans Téléchargements`);
+    } catch (erreur) {
+      setExportPdf(`Export impossible : ${String(erreur)}`);
+    }
+  }
   // Mesure en cours d'écriture : la grille n'en montre qu'une à la fois.
   const [choix, setChoix] = useState(0);
   const rang = Math.min(choix, groove.mesures.length - 1);
   const mesure = groove.mesures[rang];
   const fois = groove.mesures.map((_, i) => foisDe(groove, i));
+  const sections = groove.mesures.map((_, i) => sectionDe(groove, i));
   const feuille = useRef<HTMLDivElement>(null);
   const changer = (patch: Partial<Omit<Groove, "id">>) =>
     progressStore.updateGroove(groove.id, patch);
@@ -345,6 +368,11 @@ function Editeur({
         ...groove.mesures.slice(rang + 1),
       ],
       fois: [...fois.slice(0, rang + 1), repetitions, ...fois.slice(rang + 1)],
+      sections: [
+        ...sections.slice(0, rang + 1),
+        "",
+        ...sections.slice(rang + 1),
+      ],
     });
     setChoix(rang + 1);
   }
@@ -352,6 +380,7 @@ function Editeur({
     changer({
       mesures: groove.mesures.filter((_, i) => i !== rang),
       fois: fois.filter((_, i) => i !== rang),
+      sections: sections.filter((_, i) => i !== rang),
     });
     setChoix(Math.max(0, rang - 1));
   }
@@ -368,6 +397,14 @@ function Editeur({
           aria-label="Nom du rythme"
           className={cn(CHAMP, "min-w-0 flex-1 text-base font-semibold")}
         />
+        <button
+          type="button"
+          onClick={exporter}
+          title="Exporter la partition en PDF"
+          className={BOUTON}
+        >
+          <FileDown className="h-4 w-4" /> PDF
+        </button>
         {aSupprimer ? (
           <>
             <button
@@ -400,6 +437,12 @@ function Editeur({
           </button>
         )}
       </div>
+
+      {exportPdf && (
+        <p role="status" className="mt-2 font-mono text-xs text-ink-muted">
+          {exportPdf}
+        </p>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
@@ -506,7 +549,7 @@ function Editeur({
               )}
             >
               <span className="block text-sm font-semibold text-ink">
-                Mesure {i + 1}
+                {sections[i] || `Mesure ${i + 1}`}
               </span>
               <span
                 className={cn(
@@ -523,7 +566,11 @@ function Editeur({
           <button
             type="button"
             onClick={() => {
-              changer({ mesures: [...groove.mesures, {}], fois: [...fois, 1] });
+              changer({
+                mesures: [...groove.mesures, {}],
+                fois: [...fois, 1],
+                sections: [...sections, ""],
+              });
               setChoix(groove.mesures.length);
             }}
             className={BOUTON}
@@ -573,6 +620,19 @@ function Editeur({
             </button>
             fois
           </div>
+          <input
+            value={sections[rang]}
+            onChange={(e) =>
+              changer({
+                sections: sections.map((s, i) =>
+                  i === rang ? e.target.value : s,
+                ),
+              })
+            }
+            placeholder="Partie (Intro, Refrain…)"
+            aria-label="Partie du morceau qui commence à cette mesure"
+            className={cn(CHAMP, "w-44")}
+          />
           <div className="ml-auto flex gap-2">
             {!pleine && (
               <button
