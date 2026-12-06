@@ -5,6 +5,23 @@ Suivi des évolutions de T-Drum, de la plus récente à la plus ancienne.
 Numérotation : une nouvelle fonctionnalité (`feat`) fait monter le numéro du
 milieu (1.**1**.0), une correction (`fix`) fait monter le dernier (1.1.**1**).
 
+## 1.19.0 — 2026-12-06
+
+### Modifié
+
+- Créateur de rythmes, repensé pour les longs morceaux :
+  - la grille reste collée en bas de l'écran, la partition défile au-dessus
+    et se cale sur la mesure qu'on écrit ou qui joue ;
+  - quand le morceau a des parties (Intro, Refrain…), une frise les montre
+    en haut de l'écran, où elle reste pendant le défilement ; un clic saute
+    à la partie. Sans parties,
+    les boutons de mesure restent ;
+  - la grille se replie (« Replier ») pour lire la partition en entier, et
+    se rouvre avec « Modifier » ; le choix est retenu ;
+  - la grille porte son bouton d'écoute, des flèches mesure précédente /
+    suivante et le numéro de la mesure dans le morceau ;
+  - la limite passe de 32 à 400 mesures écrites.
+
 ## 1.18.0 — 2026-12-06
 
 ### Ajouté

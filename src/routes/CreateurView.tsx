@@ -1,8 +1,12 @@
 import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Eraser,
   FileDown,
   Minus,
+  Pencil,
   Play,
   Plus,
   Square,
@@ -64,6 +68,8 @@ const CHAMP =
 /** Champ nombre sans flèches : elles mangent la place du dernier chiffre. */
 const SANS_FLECHES =
   "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+/** Préférence gardée : grille du créateur ouverte ou repliée. */
+const CLE_GRILLE = "tdrum.createur.grille";
 const BOUTON =
   "inline-flex items-center gap-2 rounded-lg bg-raised px-3 py-2 font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:bg-line hover:text-accent";
 const PETIT_BOUTON =
@@ -324,6 +330,57 @@ function Editeur({
   const fois = groove.mesures.map((_, i) => foisDe(groove, i));
   const sections = groove.mesures.map((_, i) => sectionDe(groove, i));
   const feuille = useRef<HTMLDivElement>(null);
+  const panneau = useRef<HTMLDivElement>(null);
+  const frise = useRef<HTMLDivElement>(null);
+  // Grille ouverte pour écrire, repliée pour lire : le choix est retenu.
+  const [ouverte, setOuverte] = useState(() => {
+    try {
+      return localStorage.getItem(CLE_GRILLE) !== "non";
+    } catch {
+      return true;
+    }
+  });
+  function basculer() {
+    setOuverte((on) => {
+      try {
+        localStorage.setItem(CLE_GRILLE, on ? "non" : "oui");
+      } catch {
+        // Sans stockage, le choix vaut pour cette visite seulement.
+      }
+      return !on;
+    });
+  }
+  // Numéro, dans le morceau joué, de la première fois où sonne chaque mesure.
+  const numeros: number[] = [];
+  fois.reduce((n, f, i) => {
+    numeros[i] = n;
+    return n + f;
+  }, 1);
+  // Parties du morceau : de chaque mesure nommée à la suivante.
+  const parties: {
+    nom: string;
+    debut: number;
+    fin: number;
+    premiere: number;
+    jouees: number;
+  }[] = [];
+  if (sections.some(Boolean)) {
+    sections.forEach((nom, i) => {
+      if (nom || i === 0) {
+        parties.push({
+          nom: nom || "Début",
+          debut: i,
+          fin: i + 1,
+          premiere: numeros[i],
+          jouees: 0,
+        });
+      }
+      const partie = parties[parties.length - 1];
+      partie.fin = i + 1;
+      partie.jouees += fois[i];
+    });
+  }
+  const partieCourante = parties.find((p) => rang >= p.debut && rang < p.fin);
   const changer = (patch: Partial<Omit<Groove, "id">>) =>
     progressStore.updateGroove(groove.id, patch);
   // Choisir une mesure pendant l'écoute fait repartir la musique de là :
@@ -336,9 +393,18 @@ function Editeur({
   // La partition suit la mesure qu'on écrit, ou celle qui joue.
   const visible = position?.mesure ?? rang;
   useEffect(() => {
-    feuille.current
-      ?.querySelector(`[data-mesure="${visible}"]`)
-      ?.scrollIntoView({ block: "nearest" });
+    const cible = feuille.current?.querySelector(`[data-mesure="${visible}"]`);
+    if (!cible) return;
+    // Place libre au-dessus de la grille collée : la mesure doit y tenir.
+    const { top, bottom } = cible.getBoundingClientRect();
+    const plafond =
+      (frise.current && getComputedStyle(frise.current).position === "sticky"
+        ? frise.current.getBoundingClientRect().bottom
+        : 0) + 16;
+    const plancher =
+      (panneau.current?.getBoundingClientRect().top ?? window.innerHeight) - 16;
+    if (top < plafond) window.scrollBy({ top: top - plafond });
+    else if (bottom > plancher) window.scrollBy({ top: bottom - plancher });
   }, [visible]);
 
   function tempo(bpm: number) {
@@ -525,43 +591,86 @@ function Editeur({
         </label>
       </div>
 
-      {/* Un long morceau défile dans sa feuille, sans repousser la grille. */}
-      <div ref={feuille} className="mt-5 max-h-[26rem] overflow-y-auto">
-        <PartitionGroove groove={groove} choisie={rang} onChoisir={choisir} />
+      {/* Le déroulé. Avec des parties : une frise, une case par partie, large
+          comme sa durée. Sans : un bouton par mesure. */}
+      <div
+        ref={frise}
+        className={cn(
+          "mt-5 flex flex-wrap items-stretch gap-1.5",
+          // La frise des parties reste en haut de l'écran : on change de
+          // partie sans remonter la page.
+          parties.length > 0 &&
+            "card sticky top-2 z-20 rounded-xl border border-line p-1.5 shadow-[0_12px_32px_rgb(0_0_0/0.55)]",
+        )}
+      >
+        {parties.length > 0
+          ? parties.map((partie) => {
+              const active = rang >= partie.debut && rang < partie.fin;
+              return (
+                <button
+                  key={partie.debut}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => choisir(partie.debut)}
+                  title={`${partie.nom} : mesures ${partie.premiere} à ${partie.premiere + partie.jouees - 1}`}
+                  style={{ flexGrow: partie.jouees }}
+                  className={cn(
+                    "min-w-[4.5rem] basis-0 rounded-lg border-2 px-2 py-1.5 text-left transition-colors",
+                    active
+                      ? "border-accent bg-raised"
+                      : "border-transparent bg-raised/60 hover:bg-raised",
+                  )}
+                >
+                  <span className="block truncate text-sm font-semibold text-ink">
+                    {partie.nom}
+                  </span>
+                  <span
+                    className={cn(
+                      "font-mono text-xs tabular-nums",
+                      position &&
+                        position.mesure >= partie.debut &&
+                        position.mesure < partie.fin
+                        ? "text-accent"
+                        : "text-ink-faint",
+                    )}
+                  >
+                    {partie.premiere}–{partie.premiere + partie.jouees - 1}
+                  </span>
+                </button>
+              );
+            })
+          : groove.mesures.map((_, i) => {
+              const joue = position?.mesure === i;
+              return (
+                <button
+                  // biome-ignore lint/suspicious/noArrayIndexKey: une mesure n'a que son rang
+                  key={i}
+                  type="button"
+                  aria-pressed={i === rang}
+                  onClick={() => choisir(i)}
+                  className={cn(
+                    "rounded-lg border-2 px-3 py-1.5 text-left transition-colors",
+                    i === rang
+                      ? "border-accent bg-raised"
+                      : "border-transparent bg-raised/60 hover:bg-raised",
+                  )}
+                >
+                  <span className="block text-sm font-semibold text-ink">
+                    {sections[i] || `Mesure ${i + 1}`}
+                  </span>
+                  <span
+                    className={cn(
+                      "font-mono text-xs tabular-nums",
+                      joue ? "text-accent" : "text-ink-faint",
+                    )}
+                  >
+                    {joue ? `${position.tour} sur ${fois[i]}` : `× ${fois[i]}`}
+                  </span>
+                </button>
+              );
+            })}
       </div>
-
-      {/* Le déroulé : chaque mesure écrite, et combien de fois elle se joue. */}
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        {groove.mesures.map((_, i) => {
-          const joue = position?.mesure === i;
-          return (
-            <button
-              // biome-ignore lint/suspicious/noArrayIndexKey: une mesure n'a que son rang
-              key={i}
-              type="button"
-              aria-pressed={i === rang}
-              onClick={() => choisir(i)}
-              className={cn(
-                "rounded-lg border-2 px-3 py-1.5 text-left transition-colors",
-                i === rang
-                  ? "border-accent bg-raised"
-                  : "border-transparent bg-raised/60 hover:bg-raised",
-              )}
-            >
-              <span className="block text-sm font-semibold text-ink">
-                {sections[i] || `Mesure ${i + 1}`}
-              </span>
-              <span
-                className={cn(
-                  "font-mono text-xs tabular-nums",
-                  joue ? "text-accent" : "text-ink-faint",
-                )}
-              >
-                {joue ? `${position.tour} sur ${fois[i]}` : `× ${fois[i]}`}
-              </span>
-            </button>
-          );
-        })}
+      <div className="mt-2 flex items-center gap-2">
         {!pleine && (
           <button
             type="button"
@@ -584,105 +693,188 @@ function Editeur({
         </span>
       </div>
 
-      <div className="mt-3 rounded-xl border border-line-soft p-4">
-        <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <h2 className="text-sm font-semibold text-ink">Mesure {rang + 1}</h2>
-          <div className="flex items-center gap-2 text-sm text-ink-muted">
-            jouée
+      {/* La partition défile avec la page ; la grille, collée en bas de
+          l'écran, reste sous les yeux. */}
+      <div ref={feuille} className="mt-4">
+        <PartitionGroove groove={groove} choisie={rang} onChoisir={choisir} />
+      </div>
+
+      <div
+        ref={panneau}
+        className="card sticky bottom-3 z-20 mt-3 rounded-xl border border-line p-4 shadow-[0_-12px_32px_rgb(0_0_0/0.55)]"
+      >
+        <div
+          className={cn(
+            "flex flex-wrap items-center gap-x-4 gap-y-2",
+            ouverte && "mb-3",
+          )}
+        >
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              aria-label="Jouer la mesure une fois de moins"
-              onClick={() => repeter(fois[rang] - 1)}
-              className={PETIT_BOUTON}
-            >
-              <Minus className="h-3.5 w-3.5" />
-            </button>
-            <input
-              type="number"
-              min={1}
-              max={FOIS_MAX}
-              value={fois[rang]}
-              onChange={(e) => repeter(e.target.valueAsNumber)}
-              aria-label="Nombre de fois où la mesure est jouée"
+              onClick={() => (lecture ? onStop() : onJouer(rang))}
+              aria-label={
+                lecture ? "Arrêter le rythme" : "Écouter depuis cette mesure"
+              }
               className={cn(
-                CHAMP,
-                SANS_FLECHES,
-                "w-14 text-center font-mono tabular-nums",
+                PETIT_BOUTON,
+                "bg-accent text-ground hover:bg-accent-bright hover:text-ground",
               )}
-            />
-            <button
-              type="button"
-              aria-label="Jouer la mesure une fois de plus"
-              onClick={() => repeter(fois[rang] + 1)}
-              className={PETIT_BOUTON}
             >
-              <Plus className="h-3.5 w-3.5" />
+              {lecture ? (
+                <Square className="h-3 w-3 fill-current" />
+              ) : (
+                <Play className="h-3.5 w-3.5 fill-current" />
+              )}
             </button>
-            fois
-          </div>
-          <input
-            value={sections[rang]}
-            onChange={(e) =>
-              changer({
-                sections: sections.map((s, i) =>
-                  i === rang ? e.target.value : s,
-                ),
-              })
-            }
-            placeholder="Partie (Intro, Refrain…)"
-            aria-label="Partie du morceau qui commence à cette mesure"
-            className={cn(CHAMP, "w-44")}
-          />
-          <div className="ml-auto flex gap-2">
-            {!pleine && (
-              <button
-                type="button"
-                title="Ajouter une copie de cette mesure juste après"
-                onClick={() => inserer({ ...mesure }, 1)}
-                className={BOUTON}
-              >
-                <Copy className="h-4 w-4" /> Dupliquer
-              </button>
-            )}
             <button
               type="button"
-              onClick={() =>
+              aria-label="Mesure précédente"
+              disabled={rang === 0}
+              onClick={() => choisir(rang - 1)}
+              className={cn(PETIT_BOUTON, "disabled:opacity-30")}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Mesure suivante"
+              disabled={rang === groove.mesures.length - 1}
+              onClick={() => choisir(rang + 1)}
+              className={cn(PETIT_BOUTON, "disabled:opacity-30")}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <h2 className="text-sm font-semibold text-ink">
+            {partieCourante && (
+              <span className="text-accent">{partieCourante.nom} · </span>
+            )}
+            Mesure {numeros[rang]}
+            {fois[rang] > 1 && ` à ${numeros[rang] + fois[rang] - 1}`}
+          </h2>
+          <button
+            type="button"
+            aria-expanded={ouverte}
+            onClick={basculer}
+            title={
+              ouverte
+                ? "Replier la grille pour lire la partition"
+                : "Ouvrir la grille pour modifier cette mesure"
+            }
+            className={cn(BOUTON, "ml-auto")}
+          >
+            {ouverte ? (
+              <ChevronDown className="h-4 w-4" />
+            ) : (
+              <Pencil className="h-4 w-4" />
+            )}
+            {ouverte ? "Replier" : "Modifier"}
+          </button>
+          {ouverte && (
+            <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="flex items-center gap-2 text-sm text-ink-muted">
+                jouée
+                <button
+                  type="button"
+                  aria-label="Jouer la mesure une fois de moins"
+                  onClick={() => repeter(fois[rang] - 1)}
+                  className={PETIT_BOUTON}
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <input
+                  type="number"
+                  min={1}
+                  max={FOIS_MAX}
+                  value={fois[rang]}
+                  onChange={(e) => repeter(e.target.valueAsNumber)}
+                  aria-label="Nombre de fois où la mesure est jouée"
+                  className={cn(
+                    CHAMP,
+                    SANS_FLECHES,
+                    "w-14 text-center font-mono tabular-nums",
+                  )}
+                />
+                <button
+                  type="button"
+                  aria-label="Jouer la mesure une fois de plus"
+                  onClick={() => repeter(fois[rang] + 1)}
+                  className={PETIT_BOUTON}
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+                fois
+              </div>
+              <input
+                value={sections[rang]}
+                onChange={(e) =>
+                  changer({
+                    sections: sections.map((s, i) =>
+                      i === rang ? e.target.value : s,
+                    ),
+                  })
+                }
+                placeholder="Partie (Intro, Refrain…)"
+                aria-label="Partie du morceau qui commence à cette mesure"
+                className={cn(CHAMP, "w-44")}
+              />
+              <div className="ml-auto flex gap-2">
+                {!pleine && (
+                  <button
+                    type="button"
+                    title="Ajouter une copie de cette mesure juste après"
+                    onClick={() => inserer({ ...mesure }, 1)}
+                    className={BOUTON}
+                  >
+                    <Copy className="h-4 w-4" /> Dupliquer
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    changer({
+                      mesures: groove.mesures.map((m, i) =>
+                        i === rang ? {} : m,
+                      ),
+                    })
+                  }
+                  className={BOUTON}
+                >
+                  <Eraser className="h-4 w-4" /> Vider
+                </button>
+                {groove.mesures.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={retirer}
+                    className={cn(BOUTON, "hover:text-danger")}
+                  >
+                    <Trash2 className="h-4 w-4" /> Supprimer
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+        {ouverte && (
+          <div className="overflow-x-auto pb-1">
+            <GrilleGroove
+              mesure={mesure}
+              cadre={c}
+              pasActif={position?.mesure === rang ? position.pas : undefined}
+              onChange={(suivante) =>
                 changer({
-                  mesures: groove.mesures.map((m, i) => (i === rang ? {} : m)),
+                  mesures: groove.mesures.map((m, i) =>
+                    i === rang ? suivante : m,
+                  ),
                 })
               }
-              className={BOUTON}
-            >
-              <Eraser className="h-4 w-4" /> Vider
-            </button>
-            {groove.mesures.length > 1 && (
-              <button
-                type="button"
-                onClick={retirer}
-                className={cn(BOUTON, "hover:text-danger")}
-              >
-                <Trash2 className="h-4 w-4" /> Supprimer
-              </button>
-            )}
+              onPoser={(instrument, frappe) => {
+                if (!lecture) ecouter(instrument, frappe);
+              }}
+            />
           </div>
-        </div>
-        <div className="overflow-x-auto pb-1">
-          <GrilleGroove
-            mesure={mesure}
-            cadre={c}
-            pasActif={position?.mesure === rang ? position.pas : undefined}
-            onChange={(suivante) =>
-              changer({
-                mesures: groove.mesures.map((m, i) =>
-                  i === rang ? suivante : m,
-                ),
-              })
-            }
-            onPoser={(instrument, frappe) => {
-              if (!lecture) ecouter(instrument, frappe);
-            }}
-          />
-        </div>
+        )}
       </div>
 
       <p className="mt-4 text-sm text-ink-faint">

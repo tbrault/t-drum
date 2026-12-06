@@ -66,7 +66,9 @@ export const DECOUPAGES: { id: Decoupage; nom: string }[] = [
 ];
 
 /** Nombre maximal de mesures écrites, et de répétitions d'une mesure. */
-export const MESURES_MAX = 32;
+export const MESURES_MAX = 400;
+/** Au-delà, un morceau composé d'après un style allonge ses phrases. */
+const MESURES_COMPOSEES = 32;
 export const FOIS_MAX = 99;
 export const BPM_MIN = 30;
 export const BPM_MAX = 240;
@@ -564,7 +566,7 @@ export function composer(modele: Modele, longueur: number): Omit<Groove, "id"> {
   const rythmes = [modele.mesure, modele.variante ?? modele.mesure];
   const breaks = BREAKS[`${modele.signature}-${modele.decoupage}`] ?? [];
   let phrase = 8;
-  while (Math.ceil(total / phrase) * 2 > MESURES_MAX) phrase *= 2;
+  while (Math.ceil(total / phrase) * 2 > MESURES_COMPOSEES) phrase *= 2;
 
   const mesures: Mesure[] = [];
   const fois: number[] = [];
